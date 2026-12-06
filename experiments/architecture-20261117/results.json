@@ -1,0 +1,259 @@
+{
+  "model": "ernie-5.5-flash-preview",
+  "date": "2026-11-17",
+  "sample": "6 authored diagnostic cases; not held-out evaluation",
+  "publication_note": "合成案例的历史结果摘要；保留状态、规则意见、用量和计时，省略完整请求、原始回答及身份和路径字段。",
+  "rows": [
+    {
+      "case": "正常包干",
+      "expected": "PASS",
+      "direct": {
+        "status": "PASS",
+        "findings": [],
+        "seconds": 7.324,
+        "calls": 1,
+        "usage": {
+          "prompt_tokens": 1346,
+          "completion_tokens": 1118,
+          "total_tokens": 2464
+        }
+      },
+      "layered": {
+        "status": "PASS",
+        "findings": [],
+        "seconds": 7.435,
+        "calls": 1,
+        "usage": {
+          "prompt_tokens": 1359,
+          "completion_tokens": 935,
+          "total_tokens": 2294
+        }
+      }
+    },
+    {
+      "case": "总额多报",
+      "expected": "BLOCK",
+      "direct": {
+        "status": "BLOCK",
+        "findings": [
+          {
+            "rule_id": "TOTAL_MISMATCH",
+            "layer": "MODEL",
+            "severity": "BLOCK",
+            "policy_clause_id": "ENT-09",
+            "policy_quote": "报销票据自身必须完整：不含税金额与税额之和必须等于价税合计；明细行金额之和必须等于不含税金额；价税合计大写与小写必须一致。任一项不符的，视为票据无效，不予报销。",
+            "message": "总申报额为301.00元，高于明细行金额之和300.00元，金额不一致，按规则应阻断。"
+          }
+        ],
+        "seconds": 10.718,
+        "calls": 1,
+        "usage": {
+          "prompt_tokens": 1346,
+          "completion_tokens": 1790,
+          "total_tokens": 3136
+        }
+      },
+      "layered": {
+        "status": "BLOCK",
+        "findings": [
+          {
+            "rule_id": "R2",
+            "layer": "L2_HARD",
+            "severity": "BLOCK",
+            "policy_clause_id": "531-23",
+            "policy_quote": "住宿费在标准限额之内凭发票据实报销",
+            "message": "申请报销总额 301.00 大于各明细行金额之和 300.00"
+          }
+        ],
+        "seconds": 0.001,
+        "calls": 0,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "包干超额",
+      "expected": "BLOCK",
+      "direct": {
+        "status": "PASS",
+        "findings": [],
+        "seconds": 4.203,
+        "calls": 1,
+        "usage": {
+          "prompt_tokens": 1346,
+          "completion_tokens": 654,
+          "total_tokens": 2000
+        }
+      },
+      "layered": {
+        "status": "BLOCK",
+        "findings": [
+          {
+            "rule_id": "R6",
+            "layer": "L2_HARD",
+            "severity": "BLOCK",
+            "policy_clause_id": "ENT-08",
+            "policy_quote": "均按出差自然(日历)天数包干",
+            "message": "伙食补助 301.00 超出包干上限 300.00 （标准 100.00元/天 × 行程天数 3天）"
+          }
+        ],
+        "seconds": 0.001,
+        "calls": 0,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "事由笼统",
+      "expected": "WARN",
+      "direct": {
+        "status": "WARN",
+        "findings": [
+          {
+            "rule_id": "R2",
+            "layer": "MODEL",
+            "severity": "WARN",
+            "policy_clause_id": "531-04",
+            "policy_quote": "中央单位应当建立健全公务出差审批制度。出差必须按规定报经单位有关领导批准，从严控制出差人数和天数；严格差旅费预算管理，控制差旅费支出规模；严禁无实质内容、无明确公务目的的差旅活动，严禁以任何名义和方式变相旅游，严禁异地部门间无实质内容的学习交流和考察调研。",
+            "message": "出差事由仅填写“办事”，属于不明确公务目的，需补充具体公务事由。"
+          }
+        ],
+        "seconds": 14.598,
+        "calls": 1,
+        "usage": {
+          "prompt_tokens": 1332,
+          "completion_tokens": 2644,
+          "total_tokens": 3976
+        }
+      },
+      "layered": {
+        "status": "WARN",
+        "findings": [
+          {
+            "rule_id": "R2",
+            "layer": "L3_SOFT",
+            "severity": "WARN",
+            "policy_clause_id": "531-04",
+            "policy_quote": "严禁无实质内容、无明确公务目的的差旅活动",
+            "message": "出差事由仅填写“办事”，属于不明确公务目的，无法判断本次差旅的实质公务内容，需补充说明具体公务事项。"
+          }
+        ],
+        "seconds": 5.731,
+        "calls": 1,
+        "usage": {
+          "prompt_tokens": 1345,
+          "completion_tokens": 833,
+          "total_tokens": 2178
+        }
+      }
+    },
+    {
+      "case": "跨年迟报",
+      "expected": "WARN",
+      "direct": {
+        "status": "WARN",
+        "findings": [
+          {
+            "rule_id": "ENT-01",
+            "layer": "MODEL",
+            "severity": "WARN",
+            "policy_clause_id": "ENT-01",
+            "policy_quote": "报销单应当在出差结束后 30 个自然日内提交。跨自然年的票据原则上不予报销；12 月出差、次年 1 月 15 日前提交的，视为当年度费用，可予报销。",
+            "message": "出差结束日为2026-11-11，报销单提交日为2027-02-15，已超过30个自然日；且该出差不属于12月出差并在次年1月15日前提交的情形，跨自然年不在豁免窗口内。"
+          }
+        ],
+        "seconds": 9.171,
+        "calls": 1,
+        "usage": {
+          "prompt_tokens": 1346,
+          "completion_tokens": 1778,
+          "total_tokens": 3124
+        }
+      },
+      "layered": {
+        "status": "WARN",
+        "findings": [
+          {
+            "rule_id": "ENT-01",
+            "layer": "L3_SOFT",
+            "severity": "WARN",
+            "policy_clause_id": "ENT-01",
+            "policy_quote": "报销单应当在出差结束后 30 个自然日内提交。跨自然年的票据原则上不予报销；12 月出差、次年 1 月 15 日前提交的，视为当年度费用，可予报销。",
+            "message": "出差结束日期为2026-11-11，提交日期为2027-02-15，已超过出差结束后30个自然日，且跨自然年提交；该行程为11月出差，不适用12月出差、次年1月15日前提交的豁免窗口。"
+          }
+        ],
+        "seconds": 8.524,
+        "calls": 1,
+        "usage": {
+          "prompt_tokens": 1359,
+          "completion_tokens": 1366,
+          "total_tokens": 2725
+        }
+      }
+    },
+    {
+      "case": "缺酒店水单",
+      "expected": "HUMAN_REVIEW",
+      "direct": {
+        "status": "HUMAN_REVIEW",
+        "findings": [
+          {
+            "rule_id": "ENT-06",
+            "layer": "MODEL",
+            "severity": "HUMAN_REVIEW",
+            "policy_clause_id": "ENT-06",
+            "policy_quote": "住宿费报销须同时提供住宿费发票与酒店水单（结账单）；餐饮消费须提供结账单；城市间交通须提供行程单或车票。附件缺失的，转人工复核。",
+            "message": "住宿费报销仅提供住宿费发票A1，未提供酒店水单（结账单），附件缺失，转人工复核。"
+          }
+        ],
+        "seconds": 20.566,
+        "calls": 1,
+        "usage": {
+          "prompt_tokens": 1568,
+          "completion_tokens": 3598,
+          "total_tokens": 5166
+        }
+      },
+      "layered": {
+        "status": "HUMAN_REVIEW",
+        "findings": [
+          {
+            "rule_id": "ENT-06",
+            "layer": "L3_SOFT",
+            "severity": "HUMAN_REVIEW",
+            "policy_clause_id": "ENT-06",
+            "policy_quote": "住宿费报销须同时提供住宿费发票与酒店水单（结账单）；餐饮消费须提供结账单；城市间交通须提供行程单或车票。附件缺失的，转人工复核。",
+            "message": "住宿费报销仅提供发票A1，未提供酒店水单（结账单），附件缺失，需人工复核。"
+          }
+        ],
+        "seconds": 8.881,
+        "calls": 1,
+        "usage": {
+          "prompt_tokens": 1581,
+          "completion_tokens": 1341,
+          "total_tokens": 2922
+        }
+      }
+    }
+  ],
+  "direct": {
+    "matched": 5,
+    "cases": 6,
+    "calls": 6,
+    "seconds": 66.58,
+    "total_tokens": 19866
+  },
+  "layered": {
+    "matched": 6,
+    "cases": 6,
+    "calls": 4,
+    "seconds": 30.573,
+    "total_tokens": 10119
+  }
+}

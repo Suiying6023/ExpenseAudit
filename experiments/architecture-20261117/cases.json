@@ -1,0 +1,177 @@
+[
+  {
+    "name": "正常包干",
+    "expected_status": "PASS",
+    "expected_rule": null,
+    "reason": "批准的3天行程，每天100元，无需票据",
+    "claim_summary": {
+      "submitted_at": "2026-11-12",
+      "trip": {
+        "origin_city": "上海",
+        "destination_city": "杭州",
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-11",
+        "purpose": "已批准：赴杭州客户现场完成订单接口验收并交付验收报告"
+      },
+      "expense_lines": [
+        {
+          "line_id": "L1",
+          "category": "meal_allowance",
+          "amount": "300.00",
+          "days": 3,
+          "attachment_ids": []
+        }
+      ],
+      "claimed_total": "300.00",
+      "explanation": "",
+      "attachments": []
+    }
+  },
+  {
+    "name": "总额多报",
+    "expected_status": "BLOCK",
+    "expected_rule": "R2",
+    "reason": "明细300元却申报301元",
+    "claim_summary": {
+      "submitted_at": "2026-11-12",
+      "trip": {
+        "origin_city": "上海",
+        "destination_city": "杭州",
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-11",
+        "purpose": "已批准：赴杭州客户现场完成订单接口验收并交付验收报告"
+      },
+      "expense_lines": [
+        {
+          "line_id": "L1",
+          "category": "meal_allowance",
+          "amount": "300.00",
+          "days": 3,
+          "attachment_ids": []
+        }
+      ],
+      "claimed_total": "301.00",
+      "explanation": "",
+      "attachments": []
+    }
+  },
+  {
+    "name": "包干超额",
+    "expected_status": "BLOCK",
+    "expected_rule": "R6",
+    "reason": "3天伙食明细与总额均301元，超过300元上限",
+    "claim_summary": {
+      "submitted_at": "2026-11-12",
+      "trip": {
+        "origin_city": "上海",
+        "destination_city": "杭州",
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-11",
+        "purpose": "已批准：赴杭州客户现场完成订单接口验收并交付验收报告"
+      },
+      "expense_lines": [
+        {
+          "line_id": "L1",
+          "category": "meal_allowance",
+          "amount": "301.00",
+          "days": 3,
+          "attachment_ids": []
+        }
+      ],
+      "claimed_total": "301.00",
+      "explanation": "",
+      "attachments": []
+    }
+  },
+  {
+    "name": "事由笼统",
+    "expected_status": "WARN",
+    "expected_rule": "S2",
+    "reason": "仅写办事，需明确公务目的",
+    "claim_summary": {
+      "submitted_at": "2026-11-12",
+      "trip": {
+        "origin_city": "上海",
+        "destination_city": "杭州",
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-11",
+        "purpose": "办事"
+      },
+      "expense_lines": [
+        {
+          "line_id": "L1",
+          "category": "meal_allowance",
+          "amount": "300.00",
+          "days": 3,
+          "attachment_ids": []
+        }
+      ],
+      "claimed_total": "300.00",
+      "explanation": "",
+      "attachments": []
+    }
+  },
+  {
+    "name": "跨年迟报",
+    "expected_status": "WARN",
+    "expected_rule": "S4",
+    "reason": "11月行程次年2月补报，超30日且不在豁免窗口",
+    "claim_summary": {
+      "submitted_at": "2027-02-15",
+      "trip": {
+        "origin_city": "上海",
+        "destination_city": "杭州",
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-11",
+        "purpose": "已批准：赴杭州客户现场完成订单接口验收并交付验收报告"
+      },
+      "expense_lines": [
+        {
+          "line_id": "L1",
+          "category": "meal_allowance",
+          "amount": "300.00",
+          "days": 3,
+          "attachment_ids": []
+        }
+      ],
+      "claimed_total": "300.00",
+      "explanation": "",
+      "attachments": []
+    }
+  },
+  {
+    "name": "缺酒店水单",
+    "expected_status": "HUMAN_REVIEW",
+    "expected_rule": "S5",
+    "reason": "住宿只有发票，缺结账单",
+    "claim_summary": {
+      "submitted_at": "2026-11-12",
+      "trip": {
+        "origin_city": "上海",
+        "destination_city": "杭州",
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-11",
+        "purpose": "已批准：赴杭州客户现场完成订单接口验收并交付验收报告"
+      },
+      "expense_lines": [
+        {
+          "line_id": "L1",
+          "category": "hotel",
+          "amount": "800.00",
+          "nights": 2,
+          "attachment_ids": [
+            "A1"
+          ]
+        }
+      ],
+      "claimed_total": "800.00",
+      "explanation": "",
+      "attachments": [
+        {
+          "att_id": "A1",
+          "kind": "einvoice_xml"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,71 @@
+{
+  "case": "包干超额",
+  "model": "ernie-5.5-flash-preview",
+  "changed_input": "只增加ENT-08条款；沿用原prompt和报销单",
+  "before": "PASS",
+  "date": "2026-11-17",
+  "date_basis": "实验说明归档日期；原消融 JSON 无独立时间戳。",
+  "after": {
+    "status": "BLOCK",
+    "findings": [
+      {
+        "rule_id": "MEAL_ALLOWANCE_OVER",
+        "layer": "MODEL",
+        "severity": "BLOCK",
+        "policy_clause_id": "ENT-08",
+        "policy_quote": "本公司伙食补助费标准为每人每天 100 元，西藏、青海、新疆为每人每天 120 元；市内交通费为每人每天 80 元。均按出差自然(日历)天数包干，凭出差审批单直接列支，不需票据。",
+        "message": "伙食补助为包干标准，每人每天100元。出差2026-11-09至2026-11-11共3个自然日，应报300.00元，实际申报301.00元，包干超额1.00元。"
+      }
+    ],
+    "seconds": 10.669,
+    "calls": 1,
+    "usage": {
+      "prompt_tokens": 1415,
+      "completion_tokens": 2222,
+      "total_tokens": 3637
+    }
+  },
+  "input_comparison": {
+    "compared_on": "2026-12-06",
+    "same_system_message": true,
+    "same_non_policy_user_fields": true,
+    "changed_user_fields": [
+      "policies"
+    ],
+    "existing_policies_unchanged": true,
+    "before_policy_ids": [
+      "531-04",
+      "531-24",
+      "531-29",
+      "ENT-01",
+      "531-20",
+      "531-16",
+      "ENT-05",
+      "531-15",
+      "ENT-06",
+      "531-12",
+      "ENT-09",
+      "531-23"
+    ],
+    "after_policy_ids": [
+      "531-04",
+      "531-24",
+      "531-29",
+      "ENT-01",
+      "531-20",
+      "531-16",
+      "ENT-05",
+      "531-15",
+      "ENT-06",
+      "531-12",
+      "ENT-09",
+      "531-23",
+      "ENT-08"
+    ],
+    "added_policy": {
+      "clause_id": "ENT-08",
+      "body": "本公司伙食补助费标准为每人每天 100 元，西藏、青海、新疆为每人每天 120 元；市内交通费为每人每天 80 元。均按出差自然(日历)天数包干，凭出差审批单直接列支，不需票据。"
+    },
+    "scope": "布尔值来自对源记录完整 messages 的比较；公开副本保留输入差异摘要，省略完整请求。"
+  }
+}
