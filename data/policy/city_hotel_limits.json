@@ -1,0 +1,498 @@
+{
+  "meta": {
+    "source_doc": "财行〔2015〕497号",
+    "source_title": "中央和国家机关国内差旅住宿费标准调整表",
+    "source_url": "https://www.mof.gov.cn/gkml/caizhengwengao/wg2015/wg201512/201604/t20160421_1959846.htm",
+    "effective_from": "2016-01-01",
+    "unit": "CNY/人·天",
+    "levels": [
+      "minister",
+      "director",
+      "staff"
+    ],
+    "level_zh": {
+      "minister": "部级",
+      "director": "司局级",
+      "staff": "其他人员"
+    },
+    "is_cap": true,
+    "notes": [
+      "标准为上限，限额内据实报销，不分房型（497号 第三条）",
+      "旺季金额取表内绝对值，不得用 base×(1+ratio) 现算（四舍五入口径不同）",
+      "非省会城市：当地标准未公布前，暂按所属省会城市标准执行（497号 第三条）"
+    ]
+  },
+  "cities": {
+    "北京": {
+      "seq": 1,
+      "raw_area": "北京市",
+      "province": "北京市",
+      "base": {
+        "minister": "1100",
+        "director": "650",
+        "staff": "500"
+      },
+      "peak": null
+    },
+    "天津": {
+      "seq": 2,
+      "raw_area": "天津市",
+      "province": "天津市",
+      "base": {
+        "minister": "800",
+        "director": "480",
+        "staff": "380"
+      },
+      "peak": null
+    },
+    "石家庄": {
+      "seq": 3,
+      "raw_area": "河北省（石家庄）",
+      "province": "河北省",
+      "base": {
+        "minister": "800",
+        "director": "450",
+        "staff": "350"
+      },
+      "peak": null
+    },
+    "太原": {
+      "seq": 4,
+      "raw_area": "山西省（太原）",
+      "province": "山西省",
+      "base": {
+        "minister": "800",
+        "director": "480",
+        "staff": "350"
+      },
+      "peak": null
+    },
+    "呼和浩特": {
+      "seq": 5,
+      "raw_area": "内蒙古（呼和浩特）",
+      "province": "内蒙古自治区",
+      "base": {
+        "minister": "800",
+        "director": "460",
+        "staff": "350"
+      },
+      "peak": null
+    },
+    "沈阳": {
+      "seq": 6,
+      "raw_area": "辽宁省（沈阳）",
+      "province": "辽宁省",
+      "base": {
+        "minister": "800",
+        "director": "480",
+        "staff": "350"
+      },
+      "peak": null
+    },
+    "大连": {
+      "seq": 7,
+      "raw_area": "大连市",
+      "province": "辽宁省",
+      "base": {
+        "minister": "800",
+        "director": "490",
+        "staff": "350"
+      },
+      "peak": {
+        "months": [
+          7,
+          8,
+          9
+        ],
+        "ratio": "0.2",
+        "uplifted": {
+          "minister": "960",
+          "director": "590",
+          "staff": "420"
+        }
+      }
+    },
+    "长春": {
+      "seq": 8,
+      "raw_area": "吉林省（长春）",
+      "province": "吉林省",
+      "base": {
+        "minister": "800",
+        "director": "450",
+        "staff": "350"
+      },
+      "peak": null
+    },
+    "哈尔滨": {
+      "seq": 9,
+      "raw_area": "黑龙江省（哈尔滨）",
+      "province": "黑龙江省",
+      "base": {
+        "minister": "800",
+        "director": "450",
+        "staff": "350"
+      },
+      "peak": {
+        "months": [
+          7,
+          8,
+          9
+        ],
+        "ratio": "0.2",
+        "uplifted": {
+          "minister": "960",
+          "director": "540",
+          "staff": "420"
+        }
+      }
+    },
+    "上海": {
+      "seq": 10,
+      "raw_area": "上海市",
+      "province": "上海市",
+      "base": {
+        "minister": "1100",
+        "director": "600",
+        "staff": "500"
+      },
+      "peak": null
+    },
+    "南京": {
+      "seq": 11,
+      "raw_area": "江苏省（南京）",
+      "province": "江苏省",
+      "base": {
+        "minister": "900",
+        "director": "490",
+        "staff": "380"
+      },
+      "peak": null
+    },
+    "杭州": {
+      "seq": 12,
+      "raw_area": "浙江省（杭州）",
+      "province": "浙江省",
+      "base": {
+        "minister": "900",
+        "director": "500",
+        "staff": "400"
+      },
+      "peak": null
+    },
+    "宁波": {
+      "seq": 13,
+      "raw_area": "宁波市",
+      "province": "浙江省",
+      "base": {
+        "minister": "800",
+        "director": "450",
+        "staff": "350"
+      },
+      "peak": null
+    },
+    "合肥": {
+      "seq": 14,
+      "raw_area": "安徽省（合肥）",
+      "province": "安徽省",
+      "base": {
+        "minister": "800",
+        "director": "460",
+        "staff": "350"
+      },
+      "peak": null
+    },
+    "福州": {
+      "seq": 15,
+      "raw_area": "福建省（福州）",
+      "province": "福建省",
+      "base": {
+        "minister": "900",
+        "director": "480",
+        "staff": "380"
+      },
+      "peak": null
+    },
+    "厦门": {
+      "seq": 16,
+      "raw_area": "厦门市",
+      "province": "福建省",
+      "base": {
+        "minister": "900",
+        "director": "500",
+        "staff": "400"
+      },
+      "peak": null
+    },
+    "南昌": {
+      "seq": 17,
+      "raw_area": "江西省（南昌）",
+      "province": "江西省",
+      "base": {
+        "minister": "800",
+        "director": "470",
+        "staff": "350"
+      },
+      "peak": null
+    },
+    "济南": {
+      "seq": 18,
+      "raw_area": "山东省（济南）",
+      "province": "山东省",
+      "base": {
+        "minister": "800",
+        "director": "480",
+        "staff": "380"
+      },
+      "peak": null
+    },
+    "青岛": {
+      "seq": 19,
+      "raw_area": "青岛市",
+      "province": "山东省",
+      "base": {
+        "minister": "800",
+        "director": "490",
+        "staff": "380"
+      },
+      "peak": {
+        "months": [
+          7,
+          8,
+          9
+        ],
+        "ratio": "0.2",
+        "uplifted": {
+          "minister": "960",
+          "director": "590",
+          "staff": "450"
+        }
+      }
+    },
+    "郑州": {
+      "seq": 20,
+      "raw_area": "河南省（郑州）",
+      "province": "河南省",
+      "base": {
+        "minister": "900",
+        "director": "480",
+        "staff": "380"
+      },
+      "peak": null
+    },
+    "武汉": {
+      "seq": 21,
+      "raw_area": "湖北省（武汉）",
+      "province": "湖北省",
+      "base": {
+        "minister": "800",
+        "director": "480",
+        "staff": "350"
+      },
+      "peak": null
+    },
+    "长沙": {
+      "seq": 22,
+      "raw_area": "湖南省（长沙）",
+      "province": "湖南省",
+      "base": {
+        "minister": "800",
+        "director": "450",
+        "staff": "350"
+      },
+      "peak": null
+    },
+    "广州": {
+      "seq": 23,
+      "raw_area": "广东省（广州）",
+      "province": "广东省",
+      "base": {
+        "minister": "900",
+        "director": "550",
+        "staff": "450"
+      },
+      "peak": null
+    },
+    "深圳": {
+      "seq": 24,
+      "raw_area": "深圳市",
+      "province": "广东省",
+      "base": {
+        "minister": "900",
+        "director": "550",
+        "staff": "450"
+      },
+      "peak": null
+    },
+    "南宁": {
+      "seq": 25,
+      "raw_area": "广 西（南宁）",
+      "province": "广西壮族自治区",
+      "base": {
+        "minister": "800",
+        "director": "470",
+        "staff": "350"
+      },
+      "peak": null
+    },
+    "海口": {
+      "seq": 26,
+      "raw_area": "海南省(海口）",
+      "province": "海南省",
+      "base": {
+        "minister": "800",
+        "director": "500",
+        "staff": "350"
+      },
+      "peak": {
+        "months": [
+          11,
+          12,
+          1,
+          2
+        ],
+        "ratio": "0.3",
+        "uplifted": {
+          "minister": "1040",
+          "director": "650",
+          "staff": "450"
+        }
+      }
+    },
+    "重庆": {
+      "seq": 27,
+      "raw_area": "重庆市",
+      "province": "重庆市",
+      "base": {
+        "minister": "800",
+        "director": "480",
+        "staff": "370"
+      },
+      "peak": null
+    },
+    "成都": {
+      "seq": 28,
+      "raw_area": "四川省（成都）",
+      "province": "四川省",
+      "base": {
+        "minister": "900",
+        "director": "470",
+        "staff": "370"
+      },
+      "peak": null
+    },
+    "贵阳": {
+      "seq": 29,
+      "raw_area": "贵州省（贵阳）",
+      "province": "贵州省",
+      "base": {
+        "minister": "800",
+        "director": "470",
+        "staff": "370"
+      },
+      "peak": null
+    },
+    "昆明": {
+      "seq": 30,
+      "raw_area": "云南省（昆明）",
+      "province": "云南省",
+      "base": {
+        "minister": "900",
+        "director": "480",
+        "staff": "380"
+      },
+      "peak": null
+    },
+    "拉萨": {
+      "seq": 31,
+      "raw_area": "西 藏（拉萨）",
+      "province": "西藏自治区",
+      "base": {
+        "minister": "800",
+        "director": "500",
+        "staff": "350"
+      },
+      "peak": {
+        "months": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "ratio": "0.5",
+        "uplifted": {
+          "minister": "1200",
+          "director": "750",
+          "staff": "530"
+        }
+      }
+    },
+    "西安": {
+      "seq": 32,
+      "raw_area": "陕西省（西安）",
+      "province": "陕西省",
+      "base": {
+        "minister": "800",
+        "director": "460",
+        "staff": "350"
+      },
+      "peak": null
+    },
+    "兰州": {
+      "seq": 33,
+      "raw_area": "甘肃省（兰州）",
+      "province": "甘肃省",
+      "base": {
+        "minister": "800",
+        "director": "470",
+        "staff": "350"
+      },
+      "peak": null
+    },
+    "西宁": {
+      "seq": 34,
+      "raw_area": "青海省（西宁）",
+      "province": "青海省",
+      "base": {
+        "minister": "800",
+        "director": "500",
+        "staff": "350"
+      },
+      "peak": {
+        "months": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "ratio": "0.5",
+        "uplifted": {
+          "minister": "1200",
+          "director": "750",
+          "staff": "530"
+        }
+      }
+    },
+    "银川": {
+      "seq": 35,
+      "raw_area": "宁 夏（银川）",
+      "province": "宁夏回族自治区",
+      "base": {
+        "minister": "800",
+        "director": "470",
+        "staff": "350"
+      },
+      "peak": null
+    },
+    "乌鲁木齐": {
+      "seq": 36,
+      "raw_area": "新 疆（乌鲁木齐）",
+      "province": "新疆维吾尔自治区",
+      "base": {
+        "minister": "800",
+        "director": "480",
+        "staff": "350"
+      },
+      "peak": null
+    }
+  }
+}
