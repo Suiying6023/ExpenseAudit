@@ -93,7 +93,7 @@ class TestStage4Pipeline:
             "claim_id": "C-E2E-01",
             "submitted_at": "2026-09-15",
             "company": {"name": "杭州云栖智能科技有限公司", "tax_id": "91330106MA2H8XQK3T"},
-            "employee": {"employee_id": "E100", "name": "王磊", "level": "staff", "department": "研发"},
+            "employee": {"employee_id": "E100", "name": "王磊", "level": "director", "department": "研发"},
             "trip": {
                 "origin_city": "上海",
                 "destination_city": "杭州",

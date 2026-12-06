@@ -169,6 +169,21 @@ class TestStage2HardRules:
         assert any(f.rule_id == "R4" and f.severity == self.schemas.AuditStatus.BLOCK for f in findings)
         self._assert_quotes_grounded(findings)
 
+    @pytest.mark.parametrize(("net", "gross", "expected_blocks"), [
+        ("943.40", "1000.00", []),
+        ("943.41", "1000.01", ["R5"]),
+    ])
+    def test_r5_uses_tax_inclusive_invoice_total(self, net, gross, expected_blocks):
+        claim, _ = _make_clean_bundle(self.schemas)  # 北京两晚限额和住宿申报额均为 1000 元
+        invoice = self.schemas.AttachmentDoc(
+            source_kind="einvoice_xml",
+            amount_without_tax=Decimal(net),
+            tax_amount=Decimal("56.60"),
+            total_amount=Decimal(gross),
+        )
+        findings = self.hr.evaluate_hard_rules(claim, {"A1": invoice})
+        assert [f.rule_id for f in findings if f.severity == self.schemas.AuditStatus.BLOCK] == expected_blocks
+
     def test_r5_haikou_cross_year_peak_and_one_cent_over_limit_and_explanation_waiver(self):
         # 海口 1 月属于跨年旺季（staff 旺季上限为 455 元/晚，平季 350 元/晚）：住 2 晚报 900 元（450/晚）必须 PASS！
         claim_hk, atts_hk = _make_clean_bundle(self.schemas)

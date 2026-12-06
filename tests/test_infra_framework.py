@@ -268,7 +268,7 @@ def test_default_http_pipeline_replay_and_cross_claim_duplicate(monkeypatch):
         "claim_id": "http-demo-1",
         "submitted_at": "2026-09-15",
         "company": {"name": "杭州云栖智能科技有限公司", "tax_id": "91330106MA2H8XQK3T"},
-        "employee": {"employee_id": "demo", "name": "合成样本", "level": "staff", "department": "测试"},
+        "employee": {"employee_id": "demo", "name": "合成样本", "level": "director", "department": "测试"},
         "trip": {
             "origin_city": "上海", "destination_city": "杭州",
             "start_date": "2026-09-07", "end_date": "2026-09-09", "purpose": "合成测试",

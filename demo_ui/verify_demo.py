@@ -239,9 +239,9 @@ def verify_upgrade(directory, checks):
             report = client.get("/api/reports")
             assert report.status_code == 200
             report = report.json()
-            assert report["evaluation"]["n_claims"] == 120 and report["pytest"]["passed"] == 97
-            assert report["pytest"]["collected"] == 104 and report["pytest"]["skipped"] == 7
-            assert report["missed_claim_count"] == 3 and "status_mismatches" not in report["evaluation"]
+            assert report["evaluation"]["n_claims"] == 120 and report["pytest"]["passed"] == 99
+            assert report["pytest"]["collected"] == 106 and report["pytest"]["skipped"] == 7
+            assert report["missed_claim_count"] == 0 and "status_mismatches" not in report["evaluation"]
             assert report["benchmark"]["short_tokens_per_second"] == [33.3, 36.8]
             assert report["benchmark"]["context_tokens"] == 249878 and report["benchmark"]["followup_seconds"] == 0.91
             for source in report["sources"]:

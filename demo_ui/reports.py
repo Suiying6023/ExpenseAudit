@@ -28,7 +28,7 @@ def dashboard():
         "evaluation": gates,
         "pytest": gates["source_test_summary"],
         "missed_claim_count": gates["G2_hard_rules"]["gold_blocks"] - gates["G2_hard_rules"]["detected_blocks"],
-        "r5_review": "R5 优先使用发票不含税金额，参考按价税合计判断住宿超限。3 单未被 BLOCK；另 1 单同样漏掉 R5，但被 R8 拦截。发布副本提供聚合数字。",
+        "r5_review": "R5 按关联住宿发票的价税合计核对限额。修复后，开发集 10 项预期 R5 均已命中。",
         "benchmark": {"date": "2026-12-04", "hardware": "RTX 3060 Laptop 6GB · Ryzen 7 6800H · 40GiB DDR5-4800",
                       "model": "Qwen4-35B-A3B UD-IQ4_XS", "engine": "Strata · 256K · Q4 KV · 保留全部专家",
                       "short_tokens_per_second": list(map(float, short.groups())),

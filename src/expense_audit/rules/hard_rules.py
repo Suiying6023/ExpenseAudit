@@ -320,16 +320,9 @@ def evaluate_hard_rules(
 
                 total_allowed = cap_per_night * nights
 
-                # 核对住宿费用金额（优先取发票不含税金额以还原真实房费净价，无发票时取申报金额）
-                att_hotel_amts = []
-                for aid in line.attachment_ids:
-                    if aid in attachments:
-                        att_doc = attachments[aid]
-                        if att_doc.amount_without_tax is not None:
-                            att_hotel_amts.append(att_doc.amount_without_tax)
-                        else:
-                            att_hotel_amts.append(att_doc.total_amount)
-                actual_spent = sum(att_hotel_amts) if att_hotel_amts else line.amount
+                # 住宿限额按关联发票的价税合计核对，无发票时取申报金额。
+                invoice_totals = [attachments[aid].total_amount for aid in line.attachment_ids if aid in attachments]
+                actual_spent = sum(invoice_totals) if invoice_totals else line.amount
 
                 if actual_spent > total_allowed:
                     # 若没有提供书面说明（explanation 为空），直接 R5 BLOCK 阻断
@@ -342,7 +335,7 @@ def evaluate_hard_rules(
                                 policy_clause_id="497-03",
                                 policy_quote="在限额标准内据实报销",
                                 message=(
-                                    f"住宿费申报 {actual_spent} 超出 {dest_city} {emp_level} 限额 "
+                                    f"住宿费 {actual_spent} 元 超出 {dest_city} {emp_level} 限额 "
                                     f"{total_allowed}（{cap_per_night}元/晚 × {nights}晚）且无事由说明"
                                 ),
                             )

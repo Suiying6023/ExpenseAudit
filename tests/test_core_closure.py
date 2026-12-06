@@ -29,6 +29,7 @@ from tests.test_stage2_hard_rules import _make_clean_bundle
 
 def hotel_payload():
     claim, _ = _make_clean_bundle(schemas)
+    claim.employee.level = schemas.EmployeeLevel.director
     claim.claim_id = "supplement-demo"
     claim.trip.destination_city = "杭州"
     claim.trip.start_date = date(2026, 9, 7)

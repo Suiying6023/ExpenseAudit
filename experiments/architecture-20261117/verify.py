@@ -106,25 +106,25 @@ def verify():
     for matched, total, rate in pairs:
         check(round(Decimal(matched) / total, 4) == Decimal(rate), "Aggregate rate differs")
     check((g1["exact_matches"], g1["n_samples"]) == (20, 20), "XML aggregate differs")
-    check((g2["detected_blocks"], g2["gold_blocks"]) == (61, 64), "Block aggregate differs")
+    check((g2["detected_blocks"], g2["gold_blocks"]) == (64, 64), "Block aggregate differs")
     check((g2["false_blocks"], g2["gold_cleans"]) == (0, 40), "Clean aggregate differs")
-    check((g3["verified_findings"], g3["total_findings"]) == (192, 192), "Citation aggregate differs")
+    check((g3["verified_findings"], g3["total_findings"]) == (196, 196), "Citation aggregate differs")
     check(g3["hallucination_leaks"] == 0, "Unexpected failed citation count")
     for key, matched, total in (
         ("required_policy_binding", 515, 515),
         ("hotel_standard_lookup", 120, 120),
-        ("hard_rule_id_recall", 68, 72),
+        ("hard_rule_id_recall", 72, 72),
     ):
         check(gates[key] == {"matched": matched, "total": total}, f"{key} differs")
     check(gates["pending_supplement_claims"] == 120, "Pending count differs")
-    check(g2["status_exact_matches"] == 61, "Status match count differs")
-    check(gates["final_status_counts"] == {"BLOCK": 61, "HUMAN_REVIEW": 59, "PASS": 0, "WARN": 0}, "Final status counts differ")
+    check(g2["status_exact_matches"] == 64, "Status match count differs")
+    check(gates["final_status_counts"] == {"BLOCK": 64, "HUMAN_REVIEW": 56, "PASS": 0, "WARN": 0}, "Final status counts differ")
     check(sum(gates["reference_status_counts"].values()) == 120, "Reference counts differ")
     check(g1["passed"] and g2["passed"] and g3["passed"] and gates["all_passed"], "Recorded gate failed")
     check(g1["exact_match_rate"] == 1 and g2["hard_block_recall"] >= Decimal("0.95") and g2["clean_false_block_rate"] <= Decimal("0.05") and g3["hallucination_leaks"] == 0, "Gate threshold not met")
-    print("120-claim aggregates: 61/64 blocks; 0/40 false blocks; 68/72 rule IDs;")
-    print("192/192 citations; 515/515 clause pairs; 61/120 status matches;")
-    print("59/120 human review; 120/120 pending supplements; 120/120 city lookups")
+    print("120-claim aggregates: 64/64 blocks; 0/40 false blocks; 72/72 rule IDs;")
+    print("196/196 citations; 515/515 clause pairs; 64/120 status matches;")
+    print("56/120 human review; 120/120 pending supplements; 120/120 city lookups")
     print("PASS: published historical arithmetic and consistency checks; no model or claim rerun.")
 
 

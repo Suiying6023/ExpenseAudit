@@ -1,6 +1,6 @@
 {
   "dataset": "main",
-  "evaluated_at": "2026-12-06T06:57:45.948402+00:00",
+  "evaluated_at": "2026-12-06T17:28:58.297284+00:00",
   "mode": "offline_deterministic",
   "llm_calls": 0,
   "n_claims": 120,
@@ -14,18 +14,18 @@
   "G2_hard_rules": {
     "total_claims": 120,
     "gold_blocks": 64,
-    "detected_blocks": 61,
-    "hard_block_recall": 0.9531,
+    "detected_blocks": 64,
+    "hard_block_recall": 1.0,
     "gold_cleans": 40,
     "false_blocks": 0,
     "clean_false_block_rate": 0.0,
-    "status_exact_accuracy": 0.5083,
-    "status_exact_matches": 61,
+    "status_exact_accuracy": 0.5333,
+    "status_exact_matches": 64,
     "passed": true
   },
   "G3_citation_grounding": {
-    "total_findings": 192,
-    "verified_findings": 192,
+    "total_findings": 196,
+    "verified_findings": 196,
     "hallucination_leaks": 0,
     "grounding_rate": 1.0,
     "passed": true
@@ -39,7 +39,7 @@
     "total": 120
   },
   "hard_rule_id_recall": {
-    "matched": 68,
+    "matched": 72,
     "total": 72
   },
   "pending_supplement_claims": 120,
@@ -49,8 +49,8 @@
     "缺水单检查已启用；旧开发集仅列发票附件，四态金标未包含全部缺水单情形。"
   ],
   "final_status_counts": {
-    "BLOCK": 61,
-    "HUMAN_REVIEW": 59,
+    "BLOCK": 64,
+    "HUMAN_REVIEW": 56,
     "PASS": 0,
     "WARN": 0
   },
@@ -60,9 +60,9 @@
     "WARN": 16
   },
   "source_test_summary": {
-    "date": "2026-12-06",
-    "collected": 104,
-    "passed": 97,
+    "date": "2026-12-07",
+    "collected": 106,
+    "passed": 99,
     "skipped": 7,
     "failed": 0,
     "scope": "历史源工程完整 pytest；不是发布副本测试结果。"

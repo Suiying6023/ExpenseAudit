@@ -4,8 +4,8 @@
 
 **[🚀 在线体验交互审计台 →](https://audit.suiying.us/)**
 
-[![Core Tests: 55/55](https://img.shields.io/badge/core_tests-55%2F55_passed-2f6f4e)](docs/VALIDATION.md)
-[![Eval Recall: 95.31%](https://img.shields.io/badge/hard_rule_recall-95.31%25-2f6f4e)](eval/reports/offline_eval_summary.md)
+[![Core Tests: 57/57](https://img.shields.io/badge/core_tests-57%2F57_passed-2f6f4e)](docs/VALIDATION.md)
+[![Eval Recall: 100%](https://img.shields.io/badge/hard_rule_recall-100%25-2f6f4e)](eval/reports/offline_eval_summary.md)
 [![Policy Quotes: 21/21](https://img.shields.io/badge/policy_quotes-21%2F21_verified-2f6f4e)](docs/VALIDATION.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4b5563)](LICENSE)
 
@@ -91,12 +91,12 @@ flowchart TB
 
 | 评测指标 | 分子 / 分母 | 结果 | 说明 |
 |---|---:|---:|---|
-| 硬违规拦截召回率 | 61 / 64 单 | **95.31%** | 120 单开发集，覆盖金额、查重、限额与品类规则 |
+| 硬违规拦截召回率 | 64 / 64 单 | **100%** | 120 单开发集，覆盖金额、查重、限额与品类规则 |
 | 干净单误拦率 | 0 / 40 单 | **0.00%** | 零错误 `BLOCK` 拦截 |
-| 输出引用原文回查率 | 192 / 192 条 | **100%** | 条款 ID 与原文子串逐字核验全通过 |
+| 输出引用原文回查率 | 196 / 196 条 | **100%** | 条款 ID 与原文子串逐字核验全通过 |
 | 数电票 XML 精确匹配 | 20 / 20 份 | **100%** | 发票号码与开票日期双字段精确匹配 |
 | 必要条款绑定覆盖 | 515 / 515 对 | **100%** | 按单据 × 费用类型必选条款首轮注入覆盖 |
-| 自动化测试套件 | 97 / 97 项 | **全通** | 另封存 20 单独立盲测集；公开发布副本核心 **55/55** + 交互演示 **12/12** 全通 |
+| 自动化测试套件 | 99 / 106 项 | **7 项盲测跳过** | 另封存 20 单独立盲测集；公开发布副本核心 **57/57** + 交互演示 **12/12** 全通 |
 
 ### 6 组边界架构对照（`ernie-5.5-flash-preview`）
 
