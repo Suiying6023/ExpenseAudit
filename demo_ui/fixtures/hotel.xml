@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EInvoice>
+  <Header><InvoiceNumber>26111100000000000001</InvoiceNumber><InvoiceType>实验XML</InvoiceType><IssueDate>2026-11-10</IssueDate></Header>
+  <Buyer><Name>实验公司</Name><TaxID>DEMO-COMPANY</TaxID></Buyer>
+  <Seller><Name>示例酒店</Name><TaxID>DEMO-HOTEL</TaxID></Seller>
+  <Items><Item><Name>住宿费</Name><Amount>800.00</Amount><TaxAmount>0.00</TaxAmount></Item></Items>
+  <Totals><AmountWithoutTax>800.00</AmountWithoutTax><TaxAmount>0.00</TaxAmount><TotalAmountWithTax>800.00</TotalAmountWithTax></Totals>
+</EInvoice>

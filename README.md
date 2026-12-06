@@ -1,5 +1,10 @@
 # ExpenseAudit：可追溯的差旅报销预审
 
+**[打开在线交互 Demo →](https://audit.suiying.us/)** · 合成样本、默认离线，可演示规则拦截、引用回查、幂等回放与补件续审。
+
+[![Offline tests: 55/55, 2026-12-06](https://img.shields.io/badge/offline_tests-55%2F55_%7C_2026--12--06-2f6f4e)](docs/VALIDATION.md)
+[![Policy quotes: 21/21, 2026-12-06](https://img.shields.io/badge/policy_quotes-21%2F21_%7C_2026--12--06-2f6f4e)](docs/VALIDATION.md)
+
 将报销单、数电票 XML 和票据图片转为结构化事实，通过金额规则、制度检索与引用回查，输出 **通过、提示、拦截、转人工** 四态意见。系统提供预审依据，审批决定由业务人员处理。
 
 金额和限额由代码核对，公务目的与例外情况由模型辅助理解，每条意见保留规则、条款号和引用原文。重复请求回放历史结果，补充材料使用新的材料版本。
@@ -139,6 +144,8 @@ flowchart LR
 本仓仅发布 [120 单聚合摘要](eval/reports/offline_eval_summary.md) 和 [门禁统计](eval/reports/gates_main.json)，不提供该次评测的输入与参考答案。脚本可复算公开聚合数字，无法在本仓独立重跑这次 120 单评测。当前真实模型软规则一致率、伪造引用率、语义相关性、在线耗时与 token 消耗均未测量。
 
 ## 离线运行与演示
+
+交互演示已随仓提供：[启动与验收说明](demo_ui/README.md)。安装下列基线依赖后，在仓库根执行 `python -X utf8 -B demo_ui/app.py --port 8790`，打开 `http://127.0.0.1:8790/`；运行数据库留在忽略的 `demo_ui/data/`。本地模型为显式选用，公网 Demo 默认离线。
 
 使用 Python 3.12，在仓库根目录执行以下 PowerShell 命令。依赖安装需要网络，检查过程不调用模型。
 

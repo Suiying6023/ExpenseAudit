@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320">
+  <rect width="480" height="320" rx="12" fill="#f9fafb"/>
+  <g fill="#17273a" font-family="Microsoft YaHei, sans-serif">
+    <text x="30" y="60" font-size="24">示例酒店 · 模拟结账单</text>
+    <text x="30" y="135" font-size="20">结账日期：2026-11-10</text>
+    <text x="30" y="175" font-size="20">住宿 2 晚 × 400.00 元</text>
+    <text x="30" y="245" font-size="28">实付金额：¥800.00</text>
+    <text x="30" y="292" font-size="14" fill="#53657d">演示样本 · 固定 OCR 文本回放</text>
+  </g>
+</svg>

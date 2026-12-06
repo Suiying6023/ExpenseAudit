@@ -1,0 +1,71 @@
+{
+  "dataset": "main",
+  "evaluated_at": "2026-12-06T06:57:45.948402+00:00",
+  "mode": "offline_deterministic",
+  "llm_calls": 0,
+  "n_claims": 120,
+  "all_passed": true,
+  "G1_extraction": {
+    "n_samples": 20,
+    "exact_matches": 20,
+    "exact_match_rate": 1.0,
+    "passed": true
+  },
+  "G2_hard_rules": {
+    "total_claims": 120,
+    "gold_blocks": 64,
+    "detected_blocks": 61,
+    "hard_block_recall": 0.9531,
+    "gold_cleans": 40,
+    "false_blocks": 0,
+    "clean_false_block_rate": 0.0,
+    "status_exact_accuracy": 0.5083,
+    "status_exact_matches": 61,
+    "passed": true
+  },
+  "G3_citation_grounding": {
+    "total_findings": 192,
+    "verified_findings": 192,
+    "hallucination_leaks": 0,
+    "grounding_rate": 1.0,
+    "passed": true
+  },
+  "required_policy_binding": {
+    "matched": 515,
+    "total": 515
+  },
+  "hotel_standard_lookup": {
+    "matched": 120,
+    "total": 120
+  },
+  "hard_rule_id_recall": {
+    "matched": 68,
+    "total": 72
+  },
+  "pending_supplement_claims": 120,
+  "limitations": [
+    "开发集离线运行；未调用在线 LLM，未测模型软规则一致率、模型引用伪造率、在线耗时或 token。",
+    "引用回查只验证条款号和逐字子串；不评估论据与结论的语义相关性。",
+    "缺水单检查已启用；旧开发集仅列发票附件，四态金标未包含全部缺水单情形。"
+  ],
+  "final_status_counts": {
+    "BLOCK": 61,
+    "HUMAN_REVIEW": 59,
+    "PASS": 0,
+    "WARN": 0
+  },
+  "reference_status_counts": {
+    "BLOCK": 64,
+    "PASS": 40,
+    "WARN": 16
+  },
+  "source_test_summary": {
+    "date": "2026-12-06",
+    "collected": 104,
+    "passed": 97,
+    "skipped": 7,
+    "failed": 0,
+    "scope": "历史源工程完整 pytest；不是发布副本测试结果。"
+  },
+  "publication_note": "历史源工程聚合门禁记录；不包含逐单差异、输入单据或参考答案。发布副本只能复算这些聚合数字，不能独立重跑该次 120 单评测。"
+}

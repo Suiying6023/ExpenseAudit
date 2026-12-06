@@ -20,7 +20,7 @@ private/
 local/
 work/
 node_modules/
-demo_ui/
+demo_ui/data/
 *_gold_*.jsonl
 *.apk
 *.dex
