@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EInvoice>
+  <Header>
+    <InvoiceNumber>26330100000000000008</InvoiceNumber>
+    <InvoiceType>电子发票（航空运输电子客票行程单）</InvoiceType>
+    <IssueDate>2026-10-08</IssueDate>
+    <Issuer>中国国际航空股份有限公司</Issuer>
+  </Header>
+  <Buyer>
+    <Name>杭州云栖智能科技有限公司</Name>
+    <TaxID>91330106MA2H8XQK3T</TaxID>
+  </Buyer>
+  <Seller>
+    <Name>中国国际航空股份有限公司</Name>
+    <TaxID>91110000100001562Y</TaxID>
+  </Seller>
+  <Items>
+    <Item>
+      <Name>*运输服务*航空旅客运输</Name>
+      <Spec>杭州萧山-北京首都 经济舱</Spec>
+      <Unit>张</Unit>
+      <Quantity>1</Quantity>
+      <UnitPrice>1250.00</UnitPrice>
+      <Amount>1250.00</Amount>
+      <TaxRate>0.09</TaxRate>
+      <TaxAmount>112.50</TaxAmount>
+    </Item>
+  </Items>
+  <Totals>
+    <AmountWithoutTax>1250.00</AmountWithoutTax>
+    <TaxAmount>112.50</TaxAmount>
+    <TotalAmountWithTax>1362.50</TotalAmountWithTax>
+    <TotalAmountWithTaxInWords>壹仟叁佰陆拾贰元伍角</TotalAmountWithTaxInWords>
+  </Totals>
+  <Remark>含机场建设费50元、燃油附加费120元</Remark>
+  <Signature>
+    <DigestMethod>SHA-256</DigestMethod>
+    <DigestValue>2ed330083bebb9b5a39209c2628fc0e87a1ee9f62a59da82a14c24fc91b8e68a</DigestValue>
+  </Signature>
+</EInvoice>

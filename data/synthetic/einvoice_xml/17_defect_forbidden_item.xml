@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EInvoice>
+  <Header>
+    <InvoiceNumber>26330100000000000017</InvoiceNumber>
+    <InvoiceType>电子发票（普通发票）</InvoiceType>
+    <IssueDate>2026-09-09</IssueDate>
+    <Issuer>周晓</Issuer>
+  </Header>
+  <Buyer>
+    <Name>杭州云栖智能科技有限公司</Name>
+    <TaxID>91330106MA2H8XQK3T</TaxID>
+  </Buyer>
+  <Seller>
+    <Name>杭州某某商贸有限公司</Name>
+    <TaxID>91330105MA2K9PLM3Q</TaxID>
+  </Seller>
+  <Items>
+    <Item>
+      <Name>*酒*白酒</Name>
+      <Spec>500ml</Spec>
+      <Unit>瓶</Unit>
+      <Quantity>2</Quantity>
+      <UnitPrice>340.00</UnitPrice>
+      <Amount>680.00</Amount>
+      <TaxRate>0.13</TaxRate>
+      <TaxAmount>88.40</TaxAmount>
+    </Item>
+  </Items>
+  <Totals>
+    <AmountWithoutTax>680.00</AmountWithoutTax>
+    <TaxAmount>88.40</TaxAmount>
+    <TotalAmountWithTax>768.40</TotalAmountWithTax>
+    <TotalAmountWithTaxInWords>柒佰陆拾捌元肆角</TotalAmountWithTaxInWords>
+  </Totals>
+  <Remark></Remark>
+  <Signature>
+    <DigestMethod>SHA-256</DigestMethod>
+    <DigestValue>fed1295d72ede683f7dfa4fa99942dc5999066715d7cc6e63efbd07c732ef596</DigestValue>
+  </Signature>
+</EInvoice>

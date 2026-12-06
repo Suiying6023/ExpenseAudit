@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EInvoice>
+  <Header>
+    <InvoiceNumber>26440300000000000003</InvoiceNumber>
+    <InvoiceType>电子发票（普通发票）</InvoiceType>
+    <IssueDate>2026-09-22</IssueDate>
+    <Issuer>李强</Issuer>
+  </Header>
+  <Buyer>
+    <Name>杭州云栖智能科技有限公司</Name>
+    <TaxID>91330106MA2H8XQK3T</TaxID>
+  </Buyer>
+  <Seller>
+    <Name>深圳市南山商务酒店有限公司</Name>
+    <TaxID>91440300MA5FT8XY2D</TaxID>
+  </Seller>
+  <Items>
+    <Item>
+      <Name>*住宿服务*住宿费</Name>
+      <Spec>标准间</Spec>
+      <Unit>天</Unit>
+      <Quantity>1</Quantity>
+      <UnitPrice>450.00</UnitPrice>
+      <Amount>450.00</Amount>
+      <TaxRate>0.06</TaxRate>
+      <TaxAmount>27.00</TaxAmount>
+    </Item>
+  </Items>
+  <Totals>
+    <AmountWithoutTax>450.00</AmountWithoutTax>
+    <TaxAmount>27.00</TaxAmount>
+    <TotalAmountWithTax>477.00</TotalAmountWithTax>
+    <TotalAmountWithTaxInWords>肆佰柒拾柒元整</TotalAmountWithTaxInWords>
+  </Totals>
+  <Remark></Remark>
+  <Signature>
+    <DigestMethod>SHA-256</DigestMethod>
+    <DigestValue>0936b319ad25d3d2b11e0f12906f0db2780d6d6d35735ecf2fb383ff044a3292</DigestValue>
+  </Signature>
+</EInvoice>

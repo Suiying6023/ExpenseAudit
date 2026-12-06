@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EInvoice>
+  <Header>
+    <InvoiceNumber>26210200000000000005</InvoiceNumber>
+    <InvoiceType>电子发票（普通发票）</InvoiceType>
+    <IssueDate>2026-07-18</IssueDate>
+    <Issuer>孙涛</Issuer>
+  </Header>
+  <Buyer>
+    <Name>杭州云栖智能科技有限公司</Name>
+    <TaxID>91330106MA2H8XQK3T</TaxID>
+  </Buyer>
+  <Seller>
+    <Name>大连星海假日酒店有限公司</Name>
+    <TaxID>91210200MA0Y6RTC8N</TaxID>
+  </Seller>
+  <Items>
+    <Item>
+      <Name>*住宿服务*住宿费</Name>
+      <Spec>海景房</Spec>
+      <Unit>天</Unit>
+      <Quantity>3</Quantity>
+      <UnitPrice>590.00</UnitPrice>
+      <Amount>1770.00</Amount>
+      <TaxRate>0.06</TaxRate>
+      <TaxAmount>106.20</TaxAmount>
+    </Item>
+  </Items>
+  <Totals>
+    <AmountWithoutTax>1770.00</AmountWithoutTax>
+    <TaxAmount>106.20</TaxAmount>
+    <TotalAmountWithTax>1876.20</TotalAmountWithTax>
+    <TotalAmountWithTaxInWords>壹仟捌佰柒拾陆元贰角</TotalAmountWithTaxInWords>
+  </Totals>
+  <Remark>旺季</Remark>
+  <Signature>
+    <DigestMethod>SHA-256</DigestMethod>
+    <DigestValue>e33369d0414b93ce9dc28036803b8e944dbd46d5da9d61e60e3ce9af1959d4f8</DigestValue>
+  </Signature>
+</EInvoice>
