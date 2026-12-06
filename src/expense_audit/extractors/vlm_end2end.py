@@ -4,7 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-if TYPE_CHECKING:  # schemas.py 由 WP1 产出；此处仅用于类型标注，运行时不导入
+if TYPE_CHECKING:  # 仅用于类型标注，运行时不导入
     from .schemas import AttachmentDoc
 
 
@@ -33,7 +33,7 @@ def extract(image_path: str | Path, *, model: str = "Qwen/Qwen2.5-VL-3B-Instruct
     Notes:
         实现时必须做的一件事：即使模型不给 bbox，也要把 `field_grounding` 填成
         「模型输出值 → 该值在 OCR 文本中的匹配位置」，否则这个臂无法与主线做公平对比。
-        不做这一步的对照实验是没有意义的——等于让一个不能自证的系统和一个能自证的系统比准确率。
+        否则无法与 OCR 主线的可追溯性保持对齐，对比实验失去可比基础。
     """
     raise VlmArmNotImplemented(
         "端到端 VLM 臂未实现（2026-10-23 决定只留接口）。"

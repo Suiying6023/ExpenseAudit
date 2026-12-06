@@ -1,9 +1,9 @@
 """L3 制度 BM25 检索与有界工具调用循环（`max_steps=3` + 程序化终止）。
 
-为什么 L3 不用“一次性塞全本制度”也不用“无界开放 Agent”（面试高频题直接答案）：
+L3 架构取舍（有界工具调用而非全量拼接或无界 Agent）：
 1. **对比纯 Workflow 拼接模板**：软规则单据往往同时牵涉多项上下文（例如“海口 12 月出差住宿超标但附说明，且次年 1 月 18 日跨年补报”），模型需要按需查 `ENT-05`、`ENT-01` 以及海口 12 月旺季上限。用有界工具调用让模型自主决定查哪几条，避免把无关的招待/团建条款塞进上下文干扰判断。
 2. **对比开放长循环 Agent**：报销软规则的知识源高度收敛（仅 31 条制度 + 36 城限额表），`max_steps=3` 足够覆盖“检索条款 → 精确读取原文 → 核对限额”三步；达到步数上限强制 `tool_choice="none"` 收敛，若上游熔断或 JSON 解析失败，**程序化降级为 `degraded_to_human=True`（转人工复核）**，绝不死循环，也绝不在异常时静默放行（Fail-Safe，而非 Fail-Open）。
-3. **输出只作为候选（Candidate）**：本模块产出的 `CandidateSoftFinding` **不直接生效**，必须经过用户亲手编写的 `rag_soft/verifier.py` 做 `policy_clause_id` 与 `policy_quote` 精确子串回查后，才能进入 L4 决策。
+3. **输出只作为候选（Candidate）**：本模块产出的 `CandidateSoftFinding` **不直接生效**，必须经过 `rag_soft/verifier.py` 做 `policy_clause_id` 与 `policy_quote` 精确子串回查后，才能进入 L4 决策。
 """
 from __future__ import annotations
 

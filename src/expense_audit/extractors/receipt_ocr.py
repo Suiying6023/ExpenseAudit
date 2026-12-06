@@ -14,7 +14,7 @@ from .normalize import normalize_date_str
 
 
 def _default_rapidocr_runner(image_path: str | Path) -> list[dict[str, Any]]:
-    """【中文逻辑】默认本地 RapidOCR 识别器：调用 ONNX Runtime 进行文字检测与识别。"""
+    """默认本地 RapidOCR 识别器：调用 ONNX Runtime 进行文字检测与识别。"""
     try:
         from rapidocr_onnxruntime import RapidOCR
 
@@ -44,7 +44,7 @@ def extract_receipt_image(
     llm_client: ResilientLLMClient,
     ocr_runner: Callable[[str | Path], list[dict[str, Any]]] | None = None,
 ) -> AttachmentDoc:
-    """【中文逻辑】解析票据图片：本地 OCR -> LLM 字段提取 -> 原文 Grounding 回查。
+    """解析票据图片：本地 OCR -> LLM 字段提取 -> 原文 Grounding 回查。
 
     参数：
         image_path: 图片本地物理路径
@@ -55,7 +55,7 @@ def extract_receipt_image(
         AttachmentDoc: 包含回查置信度与视觉定位坐标的附件对象
     """
     p = Path(image_path)
-    # 【中文逻辑】读取图片二进制计算 SHA-256，用于跨单原图查重（ENT-07）
+    # 读取图片二进制计算 SHA-256，用于跨单原图查重（ENT-07）
     raw_bytes = p.read_bytes()
     file_sha256 = hashlib.sha256(raw_bytes).hexdigest()
 
@@ -85,7 +85,7 @@ def extract_receipt_image(
     resp = llm_client.chat_completions(messages, temperature=0.0)
     raw_reply = resp["choices"][0]["message"].get("content") or "{}"
 
-    # 【中文逻辑】安全解析 LLM 返回的 JSON 块
+    # 安全解析 LLM 返回的 JSON 块
     extracted: dict[str, Any] = {}
     try:
         cleaned = raw_reply.strip()
@@ -101,7 +101,7 @@ def extract_receipt_image(
     total_amt_raw = extracted.get("total_amount")
     invoice_number = extracted.get("invoice_number")
 
-    # 【中文逻辑】金额转换
+    # 金额转换
     try:
         total_amount = Decimal(str(total_amt_raw)) if total_amt_raw is not None else Decimal("0.00")
     except InvalidOperation:
@@ -113,18 +113,18 @@ def extract_receipt_image(
     field_grounding: dict[str, FieldGrounding] = {}
     clean_amt_str = str(total_amt_raw or "").strip()
 
-    # 【中文逻辑】在所有 OCR 文本框中查找是否真实存在模型所说的金额数字
+    # 在所有 OCR 文本框中查找是否真实存在模型所说的金额数字
     matched_box: dict[str, Any] | None = None
     if clean_amt_str:
         for b in boxes:
             box_text = b.get("text", "")
-            # 【中文逻辑】剔除货币符号与空格后检查子串包含
+            # 剔除货币符号与空格后检查子串包含
             sanitized_box_text = re.sub(r"[¥￥$,，元圆\s]", "", box_text)
             if (clean_amt_str in sanitized_box_text or clean_amt_str in box_text):
                 matched_box = b
                 break
 
-    # 【中文逻辑】核心置信度判定：
+    # 核心置信度判定：
     # 若模型提取的金额在所有 OCR 框中都找不到（发生幻觉），置信度直接降为 0.5（< 0.8）；
     # 若真实存在且识别置信度良好，保留高置信度（>= 0.85）
     if matched_box is not None:

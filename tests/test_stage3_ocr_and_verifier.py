@@ -1,4 +1,4 @@
-"""Stage 3 黑盒验收测试：图片 OCR 字段回查 `receipt_ocr.py` + 软规则引用验真 `rag_soft/verifier.py`。"""
+"""L1/L3 验收测试：图片 OCR 字段回查 `receipt_ocr.py` + 软规则引用验真 `rag_soft/verifier.py`。"""
 from __future__ import annotations
 
 import json
@@ -22,11 +22,11 @@ class TestStage3Verifier:
     def _load_verifier(self):
         self.schemas = pytest.importorskip(
             "expense_audit.schemas",
-            reason="请先完成 Stage 1 schemas.py",
+            reason="缺少依赖模块 src/expense_audit/schemas.py",
         )
         self.v_mod = pytest.importorskip(
             "expense_audit.rag_soft.verifier",
-            reason="Stage 3 待动手：请按 docs/STAGE3_HANDSON_GUIDE.md 创建 src/expense_audit/rag_soft/verifier.py",
+            reason="缺少依赖模块 src/expense_audit/rag_soft/verifier.py",
         )
         self.book = load_policy()
 
@@ -75,11 +75,11 @@ class TestStage3ReceiptOcr:
     def _load_ocr(self):
         self.schemas = pytest.importorskip(
             "expense_audit.schemas",
-            reason="请先完成 Stage 1 schemas.py",
+            reason="缺少依赖模块 src/expense_audit/schemas.py",
         )
         self.ocr_mod = pytest.importorskip(
             "expense_audit.extractors.receipt_ocr",
-            reason="Stage 3 待动手：请按 docs/STAGE3_HANDSON_GUIDE.md 创建 src/expense_audit/extractors/receipt_ocr.py",
+            reason="缺少依赖模块 src/expense_audit/extractors/receipt_ocr.py",
         )
 
     def test_grounded_amount_keeps_high_confidence_and_bbox(self, tmp_path: Path):

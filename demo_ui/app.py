@@ -1,4 +1,4 @@
-r"""Local interview console. Core modules and historical experiments are read-only.
+r"""Interactive audit console. Core modules and historical experiments are read-only.
 
 Run: .\.venv\Scripts\python.exe -X utf8 -B demo_ui\app.py --port 8790
 """

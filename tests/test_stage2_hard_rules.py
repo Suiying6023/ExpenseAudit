@@ -1,4 +1,4 @@
-"""Stage 2 黑盒验收测试：L2 硬规则引擎 `rules/hard_rules.py`（R1–R8 确定性边界测试）。
+"""L2 硬规则引擎 `rules/hard_rules.py` 验收测试（R1–R8 确定性边界测试）。
 
 全部用例在内存中独立构造，不读取独立评测参考答案。
 """
@@ -104,11 +104,11 @@ class TestStage2HardRules:
     def _load_modules(self):
         self.schemas = pytest.importorskip(
             "expense_audit.schemas",
-            reason="请先完成 Stage 1 schemas.py",
+            reason="缺少依赖模块 src/expense_audit/schemas.py",
         )
         self.hr = pytest.importorskip(
             "expense_audit.rules.hard_rules",
-            reason="Stage 2 待动手：请按 docs/STAGE2_HANDSON_GUIDE.md 创建 src/expense_audit/rules/hard_rules.py",
+            reason="缺少依赖模块 src/expense_audit/rules/hard_rules.py",
         )
         self.book = load_policy()
 

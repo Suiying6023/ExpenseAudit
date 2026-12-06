@@ -1,12 +1,8 @@
-"""Stage 1 验收测试（黑盒契约测试，不含实现）。
+"""L1 契约与数电票 XML 解析验收测试。
 
 覆盖两个核心模块：
 1. `src/expense_audit/schemas.py`
 2. `src/expense_audit/extractors/einvoice_xml.py`
-
-说明：
-- 在对应模块尚未创建前，本测试自动 skip，不阻塞数据底座测试。
-- 一旦创建文件，全部断言立即生效。
 """
 from __future__ import annotations
 
@@ -76,7 +72,7 @@ class TestStage1Schemas:
     def _load_schemas(self):
         self.schemas = pytest.importorskip(
             "expense_audit.schemas",
-            reason="Stage 1 待动手：请按 docs/STAGE1_HANDSON_GUIDE.md 创建 src/expense_audit/schemas.py",
+            reason="缺少依赖模块 src/expense_audit/schemas.py",
         )
 
     def test_required_exports_exist(self):
@@ -167,11 +163,11 @@ class TestStage1EInvoiceXml:
     def _load_parser(self):
         self.schemas = pytest.importorskip(
             "expense_audit.schemas",
-            reason="请先完成 src/expense_audit/schemas.py",
+            reason="缺少依赖模块 src/expense_audit/schemas.py",
         )
         self.xml_mod = pytest.importorskip(
             "expense_audit.extractors.einvoice_xml",
-            reason="Stage 1 待动手：请按 docs/STAGE1_HANDSON_GUIDE.md 创建 src/expense_audit/extractors/einvoice_xml.py",
+            reason="缺少依赖模块 src/expense_audit/extractors/einvoice_xml.py",
         )
 
     def test_parse_normal_hotel_xml_exact_fields(self):

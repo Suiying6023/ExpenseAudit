@@ -6,14 +6,14 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-# 【中文逻辑】使用防范 XXE（XML外部实体展开注入攻击）的安全解析库
+# 使用防范 XXE（XML外部实体展开注入攻击）的安全解析库
 import defusedxml.ElementTree as ET
 
 from ..schemas import AttachmentDoc, InvoiceLineItem
 
 
 def parse_einvoice_xml(xml_path: str | Path) -> AttachmentDoc:
-    """【中文逻辑】解析数电票 XML 文件并构造 AttachmentDoc 统一文档对象。
+    """解析数电票 XML 文件并构造 AttachmentDoc 统一文档对象。
 
     参数：
         xml_path (str | Path): 数电发票 XML 文件的本地文件路径
@@ -21,34 +21,34 @@ def parse_einvoice_xml(xml_path: str | Path) -> AttachmentDoc:
     返回：
         AttachmentDoc: 包含发票号码、金额明细、验签结果与哈希的统一结构化数据
     """
-    # 【中文逻辑】将传入路径标准化为 Path 对象
+    # 将传入路径标准化为 Path 对象
     p = Path(xml_path)
 
-    # 【中文逻辑】读取原始二进制字节流，用于计算物理原件 SHA-256（查重依据）
+    # 读取原始二进制字节流，用于计算物理原件 SHA-256（查重依据）
     raw_bytes = p.read_bytes()
     file_sha256 = hashlib.sha256(raw_bytes).hexdigest()
 
-    # 【中文逻辑】使用 defusedxml 解析 XML 根节点，若含有恶意实体注入（XXE）将安全报错阻断
+    # 使用 defusedxml 解析 XML 根节点，若含有恶意实体注入（XXE）将安全报错阻断
     root = ET.fromstring(raw_bytes)
 
     # =====================================================================
     # 一、数字签名与防篡改摘要（Signature Digest）验真
     # =====================================================================
-    # 【中文逻辑】将字节解码为文本，并做换行符归一化（Windows 下 \\r\\n 统一替换为 \\n）
+    # 将字节解码为文本，并做换行符归一化（Windows 下 \\r\\n 统一替换为 \\n）
     raw_text = raw_bytes.decode("utf-8")
     normalized_text = raw_text.replace("\r\n", "\n")
 
     signature_valid: bool | None = None
     if "<Signature>" in normalized_text:
-        # 【中文逻辑】截取 <Signature> 标签之前的所有正文文本作为摘要计算源
+        # 截取 <Signature> 标签之前的所有正文文本作为摘要计算源
         content_before_signature = normalized_text.split("<Signature>")[0]
         expected_digest = hashlib.sha256(content_before_signature.encode("utf-8")).hexdigest()
 
-        # 【中文逻辑】读取 XML 节点中的 <DigestValue>（预先写入的散列值）
+        # 读取 XML 节点中的 <DigestValue>（预先写入的散列值）
         sig_node = root.find("Signature")
         digest_val = sig_node.findtext("DigestValue") if sig_node is not None else None
 
-        # 【中文逻辑】比对计算所得摘要与票面记录摘要是否完全相等
+        # 比对计算所得摘要与票面记录摘要是否完全相等
         if digest_val and digest_val.strip() == expected_digest:
             signature_valid = True
         else:
@@ -61,7 +61,7 @@ def parse_einvoice_xml(xml_path: str | Path) -> AttachmentDoc:
     invoice_number = header_node.findtext("InvoiceNumber") if header_node is not None else None
     invoice_type = header_node.findtext("InvoiceType") if header_node is not None else None
 
-    # 【中文逻辑】解析开票日期（如 "2026-09-08" -> date(2026, 9, 8)）
+    # 解析开票日期（如 "2026-09-08" -> date(2026, 9, 8)）
     issue_date_str = header_node.findtext("IssueDate") if header_node is not None else None
     issue_date: date | None = None
     if issue_date_str and issue_date_str.strip():

@@ -34,7 +34,7 @@ def audit_claim(
     enable_soft_rules: bool = True,
     material_version: int = 1,
 ) -> AuditVerdict:
-    """【中文逻辑】端到端全流程审计入口：抽取、核对、验真与四态合成。
+    """端到端全流程审计入口：抽取、核对、验真与四态合成。
 
     参数：
         claim: 经过 Pydantic 校验的报销单对象
@@ -50,7 +50,7 @@ def audit_claim(
     # =====================================================================
     # 步骤 1：幂等状态检查（Idempotency Check）
     # =====================================================================
-    # 【中文逻辑】若同时提供了台账和幂等键，先原子抢占执行锁或检测是否已有完成缓存
+    # 若同时提供了台账和幂等键，先原子抢占执行锁或检测是否已有完成缓存
     if ledger is not None and idempotency_key is not None:
         state = ledger.acquire_or_replay(
             idempotency_key, claim.claim_id,
@@ -82,18 +82,18 @@ def audit_claim(
                     folio_ids.add(att_ref.att_id)
                 continue
 
-            # 【中文逻辑】根据附件类型分流解析
+            # 根据附件类型分流解析
             if att_ref.kind == "einvoice_xml":
                 doc = parse_einvoice_xml(file_path)
             elif att_ref.kind == "receipt_image":
                 doc = extract_receipt_image(file_path, llm_client=llm_client or ResilientLLMClient())
             else:
-                # 【中文逻辑】未知附件类型，默认通过 XML 尝试解析
+                # 未知附件类型，默认通过 XML 尝试解析
                 doc = parse_einvoice_xml(file_path)
 
             attachments_map[att_ref.att_id] = doc
 
-            # 【中文逻辑】若附件抽取置信度不足（< 0.8），必须触发转人工复核（Fail-Safe 护栏）
+            # 若附件抽取置信度不足（< 0.8），必须触发转人工复核（Fail-Safe 护栏）
             if doc.confidence < 0.8:
                 findings.append(
                     RuleFinding(
@@ -139,14 +139,14 @@ def audit_claim(
         if has_hard_block:
             soft_rules_status = "skipped_hard_block"
 
-        # 【中文逻辑】短路机制：若已触发硬规则 BLOCK 阻断，无需浪费 Token 调用 L3 大模型
+        # 短路机制：若已触发硬规则 BLOCK 阻断，无需浪费 Token 调用 L3 大模型
         if not has_hard_block and enable_soft_rules:
             if llm_client is not None:
                 soft_agent = SoftRuleAgent(llm_client, max_steps=3)
                 soft_result = soft_agent.evaluate(claim.model_dump(mode="json"))
                 soft_rules_status = "degraded" if soft_result.degraded_to_human else "completed"
 
-                # 【中文逻辑】若大模型通信故障或解析失败，程序化安全降级为人工复核
+                # 若大模型通信故障或解析失败，程序化安全降级为人工复核
                 if soft_result.degraded_to_human:
                     findings.append(
                         RuleFinding(
@@ -159,7 +159,7 @@ def audit_claim(
                         )
                     )
 
-                # 【中文逻辑】将模型候选送入 verifier 做精确子串验真
+                # 将模型候选送入 verifier 做精确子串验真
                 if soft_result.candidates:
                     verified_soft = verify_soft_candidates(soft_result.candidates)
                     findings.extend(verified_soft)
@@ -174,7 +174,7 @@ def audit_claim(
         # =====================================================================
         # 步骤 5：L4 四态合成裁决（BLOCK > HUMAN_REVIEW > WARN > PASS）
         # =====================================================================
-        # 【中文逻辑】取所有 finding 中的最高严重级别作为最终裁决状态
+        # 取所有 finding 中的最高严重级别作为最终裁决状态
         if any(f.severity == AuditStatus.BLOCK for f in findings):
             final_status = AuditStatus.BLOCK
         elif any(f.severity == AuditStatus.HUMAN_REVIEW for f in findings):
@@ -206,14 +206,14 @@ def audit_claim(
                     file_sha256=doc.file_sha256,
                 )
 
-            # 【中文逻辑】将当前幂等任务置为 DONE，保存 verdict 供后续快速回放
+            # 将当前幂等任务置为 DONE，保存 verdict 供后续快速回放
             if idempotency_key is not None:
                 ledger.mark_done(idempotency_key, verdict.model_dump(mode="json"))
 
         return verdict
 
     except Exception as exc:
-        # 【中文逻辑】异常时若持有幂等锁，将任务标记为 FAILED，允许后续修复后安全重试
+        # 异常时若持有幂等锁，将任务标记为 FAILED，允许后续修复后安全重试
         if ledger is not None and idempotency_key is not None:
             ledger.mark_failed(idempotency_key, str(exc))
         raise

@@ -14,7 +14,7 @@ from pydantic import BaseModel, BeforeValidator, Field, model_validator
 # =====================================================================
 
 class AuditStatus(str, Enum):
-    """【中文逻辑】审核裁决状态枚举（Severity 严重级别 / Verdict 结论状态）。
+    """审核裁决状态枚举（Severity 严重级别 / Verdict 结论状态）。
 
     英文对应词解：
     - PASS: 通过（合规无风险）
@@ -29,7 +29,7 @@ class AuditStatus(str, Enum):
 
 
 class EmployeeLevel(str, Enum):
-    """【中文逻辑】员工职级枚举（用于城市住宿限额匹配）。
+    """员工职级枚举（用于城市住宿限额匹配）。
 
     英文对应词解：
     - minister: 部级（最高限额标准）
@@ -42,7 +42,7 @@ class EmployeeLevel(str, Enum):
 
 
 class ExpenseCategory(str, Enum):
-    """【中文逻辑】报销费用类别枚举。
+    """报销费用类别枚举。
 
     英文对应词解：
     - hotel: 住宿费（按城市×职级×淡旺季限额据实报销）
@@ -65,7 +65,7 @@ class ExpenseCategory(str, Enum):
 # =====================================================================
 
 def _parse_strict_decimal(v: Any) -> Decimal:
-    """【中文逻辑】严格金额解析器：严禁传入二进制 float，只接受 str、int 或 Decimal。
+    """严格金额解析器：严禁传入二进制 float，只接受 str、int 或 Decimal。
 
     为什么必须拒收 float？
     因为二进制浮点数在计算机中存在精度丢失（如 0.1 + 0.2 = 0.30000000000000004），
@@ -73,10 +73,10 @@ def _parse_strict_decimal(v: Any) -> Decimal:
     """
     if isinstance(v, float):
         raise ValueError("金额字段严禁传入二进制 float，只接受整型 int、字符串 str 或精确 Decimal")
-    # 【中文逻辑】如果已经是 Decimal，直接返回保证精度
+    # 如果已经是 Decimal，直接返回保证精度
     if isinstance(v, Decimal):
         return v
-    # 【中文逻辑】如果是整型或字符串，安全转为精确 Decimal
+    # 如果是整型或字符串，安全转为精确 Decimal
     if isinstance(v, (int, str)):
         try:
             return Decimal(str(v))
@@ -85,7 +85,7 @@ def _parse_strict_decimal(v: Any) -> Decimal:
     raise ValueError(f"不支持的金额输入类型: {type(v)}")
 
 
-# 【中文逻辑】StrictDecimal 类型别名：在 Pydantic 校验前先执行 _parse_strict_decimal
+# StrictDecimal 类型别名：在 Pydantic 校验前先执行 _parse_strict_decimal
 StrictDecimal = Annotated[Decimal, BeforeValidator(_parse_strict_decimal)]
 
 
@@ -94,7 +94,7 @@ StrictDecimal = Annotated[Decimal, BeforeValidator(_parse_strict_decimal)]
 # =====================================================================
 
 class CompanyInfo(BaseModel):
-    """【中文逻辑】报销所属企业信息（用于核对发票购买方抬头与统一社会信用代码）。
+    """报销所属企业信息（用于核对发票购买方抬头与统一社会信用代码）。
 
     英文字段名解：
     - name: 企业法定全称（公司名称）
@@ -105,7 +105,7 @@ class CompanyInfo(BaseModel):
 
 
 class EmployeeInfo(BaseModel):
-    """【中文逻辑】出差报销申请人员信息。
+    """出差报销申请人员信息。
 
     英文字段名解：
     - employee_id: 员工工号
@@ -120,7 +120,7 @@ class EmployeeInfo(BaseModel):
 
 
 class TripInfo(BaseModel):
-    """【中文逻辑】出差行程基本信息。
+    """出差行程基本信息。
 
     英文字段名解：
     - origin_city: 出发城市
@@ -137,14 +137,14 @@ class TripInfo(BaseModel):
 
     @model_validator(mode="after")
     def validate_date_order(self) -> TripInfo:
-        """【中文逻辑】模型校验器：验证行程结束日期不能早于开始日期（逆序校验）。"""
+        """模型校验器：验证行程结束日期不能早于开始日期（逆序校验）。"""
         if self.end_date < self.start_date:
             raise ValueError("出差结束日期 (end_date) 不能早于出差开始日期 (start_date)")
         return self
 
 
 class ExpenseLine(BaseModel):
-    """【中文逻辑】报销费用明细行（单笔申报记录）。
+    """报销费用明细行（单笔申报记录）。
 
     英文字段名解：
     - line_id: 明细行编号（如 L1, L2）
@@ -165,12 +165,12 @@ class ExpenseLine(BaseModel):
 
     @model_validator(mode="after")
     def validate_category_fields(self) -> ExpenseLine:
-        """【中文逻辑】模型级校验器：根据费用类别严格校验晚数（nights）与天数（days）。"""
-        # 【中文逻辑】若费用类别为住宿费（hotel），必须提供非负住宿晚数 nights
+        """模型级校验器：根据费用类别严格校验晚数（nights）与天数（days）。"""
+        # 若费用类别为住宿费（hotel），必须提供非负住宿晚数 nights
         if self.category == ExpenseCategory.hotel:
             if self.nights is None or self.nights < 0:
                 raise ValueError("费用类别为 hotel（住宿费）时，必须指定住宿晚数 nights 且 >= 0")
-        # 【中文逻辑】若费用类别为伙食补助或市内交通包干，必须提供大于等于1的天数 days
+        # 若费用类别为伙食补助或市内交通包干，必须提供大于等于1的天数 days
         elif self.category in (ExpenseCategory.meal_allowance, ExpenseCategory.local_transport):
             if self.days is None or self.days < 1:
                 raise ValueError(f"费用类别为 {self.category.value} 时，必须指定天数 days 且 >= 1")
@@ -178,7 +178,7 @@ class ExpenseLine(BaseModel):
 
 
 class AttachmentRef(BaseModel):
-    """【中文逻辑】报销单中的附件引用声明。
+    """报销单中的附件引用声明。
 
     英文字段名解：
     - att_id: 附件在单据内的唯一引用标识（如 A1, A2）
@@ -192,7 +192,7 @@ class AttachmentRef(BaseModel):
 
 
 class ExpenseClaim(BaseModel):
-    """【中文逻辑】整张差旅报销申请单完整结构。
+    """整张差旅报销申请单完整结构。
 
     英文字段名解：
     - claim_id: 报销申请单号（全局唯一主键，如 C-0001）
@@ -231,7 +231,7 @@ class ExpenseClaim(BaseModel):
 # =====================================================================
 
 class InvoiceLineItem(BaseModel):
-    """【中文逻辑】发票票面明细货物/服务行项目。
+    """发票票面明细货物/服务行项目。
 
     英文字段名解：
     - name: 货物或应税劳务、服务名称（如 *住宿服务*住宿费）
@@ -254,7 +254,7 @@ class InvoiceLineItem(BaseModel):
 
 
 class FieldGrounding(BaseModel):
-    """【中文逻辑】票据字段文本视觉定位信息（防幻觉回查依据）。
+    """票据字段文本视觉定位信息（防幻觉回查依据）。
 
     英文字段名解：
     - field_name: 提取的字段名（如 total_amount）
@@ -269,7 +269,7 @@ class FieldGrounding(BaseModel):
 
 
 class AttachmentDoc(BaseModel):
-    """【中文逻辑】结构化附件统一文档模型（L1a XML解析 与 L1b OCR回查 的标准产物）。
+    """结构化附件统一文档模型（L1a XML解析 与 L1b OCR回查 的标准产物）。
 
     英文字段名解：
     - source_kind: 抽取源类型（einvoice_xml, receipt_ocr, vlm_end2end）
@@ -316,7 +316,7 @@ class AttachmentDoc(BaseModel):
 # =====================================================================
 
 class RuleFinding(BaseModel):
-    """【中文逻辑】规则违规/提示检出详情（单条审计依据记录）。
+    """规则违规/提示检出详情（单条审计依据记录）。
 
     英文字段名解：
     - rule_id: 命中的规则标识（如硬规则 "R1".."R8"，软规则 "S1".."S4"，门禁拦截 "G3_QUOTE_REJECTED"）
@@ -341,7 +341,7 @@ class MissingMaterial(BaseModel):
 
 
 class AuditVerdict(BaseModel):
-    """【中文逻辑】报销单最终合规审计裁决结果（L4 综合输出）。
+    """报销单最终合规审计裁决结果（L4 综合输出）。
 
     英文字段名解：
     - claim_id: 被审核报销单号

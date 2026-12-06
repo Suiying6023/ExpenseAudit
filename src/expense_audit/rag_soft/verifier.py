@@ -13,7 +13,7 @@ def verify_soft_candidates(
     candidates: list[CandidateSoftFinding],
     policy_book: PolicyBook | None = None,
 ) -> list[RuleFinding]:
-    """【中文逻辑】核验 L3 软规则候选结论：精确子串回查与安全降级。
+    """核验 L3 软规则候选结论：精确子串回查与安全降级。
 
     参数：
         candidates: L3 模型或智能体输出的待验真软规则列表
@@ -29,14 +29,14 @@ def verify_soft_candidates(
         cid = cand.policy_clause_id.lstrip("§").strip()
         quote = cand.policy_quote.strip() if cand.policy_quote else ""
 
-        # 【中文逻辑】双重条件判断：
+        # 双重条件判断：
         # 1. 严重程度必须合法且在软规则权限内（只能是 WARN 或 HUMAN_REVIEW，不得越权 BLOCK）；
         # 2. 制度引用必须是指定条款正文的精确子串（通过 book.quote_ok 逐字核验）。
         is_severity_valid = cand.severity in ("WARN", "HUMAN_REVIEW")
         is_quote_valid = book.quote_ok(cid, quote)
 
         if is_severity_valid and is_quote_valid:
-            # 【中文逻辑】验真通过：原汁原味转正为正式 L3_SOFT 审计结论
+            # 验真通过：原汁原味转正为正式 L3_SOFT 审计结论
             verified_findings.append(
                 RuleFinding(
                     rule_id=cand.rule_id,
@@ -48,7 +48,7 @@ def verify_soft_candidates(
                 )
             )
         else:
-            # 【中文逻辑】验真失败（条款号不存在、大模型胡编乱造、擅自改写原文、或越权发 BLOCK）：
+            # 验真失败（条款号不存在、大模型胡编乱造、擅自改写原文、或越权发 BLOCK）：
             # 绝不能静默放行！必须生成一条转人工复核结论，锚定合法条款 §531-25
             verified_findings.append(
                 RuleFinding(

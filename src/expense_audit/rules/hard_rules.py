@@ -21,7 +21,7 @@ POLICY_DIR = Path(__file__).resolve().parents[3] / "data" / "policy"
 
 
 def _load_default_city_limits() -> dict[str, Any]:
-    """【中文逻辑】加载 36 个主要城市住宿费标准配置（含淡旺季与职级）。"""
+    """加载 36 个主要城市住宿费标准配置（含淡旺季与职级）。"""
     path = POLICY_DIR / "city_hotel_limits.json"
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
@@ -29,7 +29,7 @@ def _load_default_city_limits() -> dict[str, Any]:
 
 
 def _load_default_forbidden_spec() -> dict[str, Any]:
-    """【中文逻辑】加载禁报商品品类及豁免规则配置。"""
+    """加载禁报商品品类及豁免规则配置。"""
     path = POLICY_DIR / "forbidden_items.json"
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
@@ -45,7 +45,7 @@ def evaluate_hard_rules(
     city_limits: dict[str, Any] | None = None,
     forbidden_spec: dict[str, Any] | None = None,
 ) -> list[RuleFinding]:
-    """【中文逻辑】核心硬规则评估函数：按序执行 R1 至 R8 规则核查。
+    """核心硬规则评估函数：按序执行 R1 至 R8 规则核查。
 
     参数：
         claim: 报销单 Pydantic 对象
@@ -165,7 +165,7 @@ def evaluate_hard_rules(
     # 总额勾稽引用一般审核职责；费用行按费用类型选择报销口径。
     # =====================================================================
     line_sum = sum(line.amount for line in claim.expense_lines)
-    # 【中文逻辑】若员工填报的申请总额 claimed_total 大于各明细行金额之和，属于多报拦截
+    # 若员工填报的申请总额 claimed_total 大于各明细行金额之和，属于多报拦截
     if claim.claimed_total > line_sum:
         findings.append(
             RuleFinding(
@@ -178,7 +178,7 @@ def evaluate_hard_rules(
             )
         )
 
-    # 【中文逻辑】逐行检查挂载了附件的费用行：申报金额严禁大于附件发票金额（多报拦截；少报允许）
+    # 逐行检查挂载了附件的费用行：申报金额严禁大于附件发票金额（多报拦截；少报允许）
     for line in claim.expense_lines:
         if line.attachment_ids:
             att_total = sum(
@@ -267,7 +267,7 @@ def evaluate_hard_rules(
     # R4: 开票日期在出差行程容差窗口内
     # 【制度依据】：§531-03 "差旅费是指工作人员临时到常驻地以外地区公务出差所发生的"
     # =====================================================================
-    # 【中文逻辑】出差行程容差窗：[开始日期 - 1天, 结束日期 + 1天]
+    # 出差行程容差窗：[开始日期 - 1天, 结束日期 + 1天]
     trip_start_window = claim.trip.start_date - timedelta(days=1)
     trip_end_window = claim.trip.end_date + timedelta(days=1)
 
@@ -304,14 +304,14 @@ def evaluate_hard_rules(
             if line.category == ExpenseCategory.hotel:
                 nights = line.nights if line.nights is not None and line.nights > 0 else 1
 
-                # 【中文逻辑】确定住宿月份（优先使用附件开票月份，否则取行程开始月份）
+                # 确定住宿月份（优先使用附件开票月份，否则取行程开始月份）
                 stay_month = claim.trip.start_date.month
                 for aid in line.attachment_ids:
                     if aid in attachments and attachments[aid].issue_date is not None:
                         stay_month = attachments[aid].issue_date.month
                         break
 
-                # 【中文逻辑】判定是否属于旺季（注意海口跨年旺季 [11, 12, 1, 2]，必须用集合 in 判定）
+                # 判定是否属于旺季（注意海口跨年旺季 [11, 12, 1, 2]，必须用集合 in 判定）
                 is_peak = bool(peak_info and stay_month in set(peak_info.get("months", [])))
                 if is_peak and "uplifted" in peak_info:
                     cap_per_night = Decimal(str(peak_info["uplifted"][emp_level]))
@@ -320,7 +320,7 @@ def evaluate_hard_rules(
 
                 total_allowed = cap_per_night * nights
 
-                # 【中文逻辑】核对住宿费用金额（优先取发票不含税金额以还原真实房费净价，无发票时取申报金额）
+                # 核对住宿费用金额（优先取发票不含税金额以还原真实房费净价，无发票时取申报金额）
                 att_hotel_amts = []
                 for aid in line.attachment_ids:
                     if aid in attachments:
@@ -332,7 +332,7 @@ def evaluate_hard_rules(
                 actual_spent = sum(att_hotel_amts) if att_hotel_amts else line.amount
 
                 if actual_spent > total_allowed:
-                    # 【中文逻辑】若没有提供书面说明（explanation 为空），直接 R5 BLOCK 阻断
+                    # 若没有提供书面说明（explanation 为空），直接 R5 BLOCK 阻断
                     if not claim.explanation or not claim.explanation.strip():
                         findings.append(
                             RuleFinding(
@@ -348,26 +348,26 @@ def evaluate_hard_rules(
                             )
                         )
                     else:
-                        # 【中文逻辑】若附带非空书面事由说明，根据制度不阻断，留给 L3 产出 WARN 提请审批
+                        # 若附带非空书面事由说明，根据制度不阻断，留给 L3 产出 WARN 提请审批
                         pass
 
     # =====================================================================
     # R6: 伙食补助与市内交通包干上限
     # 【制度依据】：§ENT-08 "均按出差自然(日历)天数包干"
     # =====================================================================
-    # 【中文逻辑】出差自然日历天数 = 结束日期 - 开始日期 + 1
+    # 出差自然日历天数 = 结束日期 - 开始日期 + 1
     trip_days = (claim.trip.end_date - claim.trip.start_date).days + 1
 
     for line in claim.expense_lines:
         if line.category == ExpenseCategory.meal_allowance:
-            # 【中文逻辑】西藏/青海/新疆按 120 元/天包干，其余城市按 100 元/天包干
+            # 西藏/青海/新疆按 120 元/天包干，其余城市按 100 元/天包干
             if dest_city in ("拉萨", "西宁", "乌鲁木齐"):
                 daily_rate = Decimal("120.00")
             else:
                 daily_rate = Decimal("100.00")
 
             max_meal = daily_rate * trip_days
-            # 【中文逻辑】包干超标属于硬性违规，哪怕写了书面说明也必须直接 BLOCK 驳回
+            # 包干超标属于硬性违规，哪怕写了书面说明也必须直接 BLOCK 驳回
             if line.amount > max_meal or (line.days is not None and line.days > trip_days):
                 findings.append(
                     RuleFinding(
@@ -384,7 +384,7 @@ def evaluate_hard_rules(
                 )
 
         elif line.category == ExpenseCategory.local_transport:
-            # 【中文逻辑】市内交通费按 80 元/天包干
+            # 市内交通费按 80 元/天包干
             daily_trans_rate = Decimal("80.00")
             max_trans = daily_trans_rate * trip_days
             if line.amount > max_trans or (line.days is not None and line.days > trip_days):
@@ -460,10 +460,10 @@ def evaluate_hard_rules(
             for cat_key, cat_info in f_spec.get("categories", {}).items():
                 for sensitive_word in cat_info.get("words", []):
                     if sensitive_word in text:
-                        # 【中文逻辑】豁免检查 1：检查是否含有否定词（如“不含门票”、“免门票”、“非烟酒”）
+                        # 豁免检查 1：检查是否含有否定词（如“不含门票”、“免门票”、“非烟酒”）
                         is_negated = any(neg in text for neg in ("不含", "免", "非", "除外", "不包括"))
 
-                        # 【中文逻辑】豁免检查 2：上下文语境规则豁免（如交通客票中包含“门票”字样）
+                        # 豁免检查 2：上下文语境规则豁免（如交通客票中包含“门票”字样）
                         is_context_exempt = False
                         for rule in f_spec.get("exemptions", {}).get("context_rules", []):
                             if rule.get("word") == sensitive_word:

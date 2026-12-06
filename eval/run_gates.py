@@ -52,7 +52,7 @@ def run_all_gates(*, claims: Path, reference: Path, xml_reference: Path, data_ro
     readiness = check_readiness()
     if not readiness["ready_for_full_gates"]:
         return False, {
-            "error": "尚有用户核心模块未完成，无法跑全量门禁（请先按 STAGE1..4_HANDSON_GUIDE 完成各关卡）",
+            "error": "核心流水线或评测指标模块尚未就绪，无法执行全量门禁",
             "readiness": readiness,
         }
 
@@ -169,7 +169,7 @@ def main() -> int:
     ap.add_argument("--xml-reference", type=Path)
     ap.add_argument("--data-root", type=Path, default=DATA_DIR / "synthetic")
     ap.add_argument("--report-dir", type=Path, default=ROOT / "runtime" / "evaluation")
-    ap.add_argument("--check-readiness", action="store_true", help="仅探测 Stage 1-4 模块就绪情况")
+    ap.add_argument("--check-readiness", action="store_true", help="仅探测 L1–L4 核心模块与指标模块就绪情况")
     args = ap.parse_args()
 
     if args.check_readiness:

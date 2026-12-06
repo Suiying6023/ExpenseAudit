@@ -1,4 +1,4 @@
-"""Stage 4 黑盒验收测试：四态幂等流水线 `pipeline.py` + 三道闸指标公式 `eval/metrics.py`。"""
+"""L4 流水线与质量门禁指标验收测试：`pipeline.py` + `eval/metrics.py`。"""
 from __future__ import annotations
 
 import json
@@ -23,7 +23,7 @@ class TestStage4Metrics:
     def _load_metrics(self):
         self.metrics = pytest.importorskip(
             "eval.metrics",
-            reason="Stage 4 待动手：请按 docs/STAGE4_HANDSON_GUIDE.md 创建 eval/metrics.py",
+            reason="缺少依赖模块 eval/metrics.py",
         )
         self.book = load_policy()
 
@@ -76,11 +76,11 @@ class TestStage4Pipeline:
     def _load_pipeline(self):
         self.schemas = pytest.importorskip(
             "expense_audit.schemas",
-            reason="请先完成 Stage 1 schemas.py",
+            reason="缺少依赖模块 src/expense_audit/schemas.py",
         )
         self.pipeline = pytest.importorskip(
             "expense_audit.pipeline",
-            reason="Stage 4 待动手：请按 docs/STAGE4_HANDSON_GUIDE.md 创建 src/expense_audit/pipeline.py",
+            reason="缺少依赖模块 src/expense_audit/pipeline.py",
         )
 
     def test_pipeline_clean_claim_idempotency_and_second_submission_r3_block(self):
