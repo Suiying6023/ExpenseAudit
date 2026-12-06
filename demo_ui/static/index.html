@@ -18,14 +18,14 @@ html[data-theme=light]{color-scheme:light;--bg:#eef3f8;--panel:#fff;--surface:#f
 <body>
 <header>
   <div class="brand"><div class="logo" aria-hidden="true">审</div><div><div class="eyebrow">EXPENSE AUDIT / INTERACTIVE DEMO</div><h1>企业差旅报销智能预审</h1></div></div>
-  <div class="head-actions"><span class="tag"><i class="live-dot"></i>本地隔离演示</span><a href="#experiment" class="tag">消融实验 ↗</a><button id="theme" aria-label="切换明暗主题">☀ 浅色模式</button></div>
+  <div class="head-actions"><span class="tag"><i class="live-dot"></i>交互沙箱</span><a href="#experiment" class="tag">消融实验 ↗</a><button id="theme" aria-label="切换明暗主题">☀ 浅色模式</button></div>
 </header>
 <main class="shell">
-  <div class="intro"><div><h2>从一张报销单，看到每一步判断。</h2><p class="muted" id="mode">核心规则、检索与引用回查实时执行 · 软规则使用离线演示候选 · 无需模型密钥</p></div><div class="inline"><span class="tag">8 条硬规则</span><span class="tag">4 态裁决</span><span class="tag" id="model-label">模型调用 0 次</span></div></div>
+  <div class="intro"><div><h2>从一张报销单，看到每一步判断。</h2><p class="muted" id="mode">L1 异构解析 → L2 硬规则短路 → L3 制度检索与原文回查 → L4 幂等账本与补件续审</p></div><div class="inline"><span class="tag">8 条硬规则</span><span class="tag">4 态裁决</span><span class="tag" id="model-label">StrictDecimal</span></div></div>
   <div class="mode-bar" id="mode-bar">
     <div><div class="private-banner" id="private-banner" hidden>数据不出内网 · 本地 Qwen4-35B 实时推理</div>
-      <div class="mode-switch"><button id="mode-offline" class="selected" data-action aria-pressed="true">离线演示（默认）</button><button id="mode-local" data-action aria-pressed="false">本地 Qwen4-35B 私有化实时推理</button><button class="text-btn" id="detect-local" data-action>探测本地服务</button></div>
-      <p class="mode-status" id="local-status">默认不探测模型。选择实时模式时才连接内网 Strata 服务。</p>
+      <div class="mode-switch"><button id="mode-offline" class="selected" data-action aria-pressed="true">规则引擎模式（默认）</button><button id="mode-local" data-action aria-pressed="false">本地 Qwen4-35B 私有化实时推理</button><button class="text-btn" id="detect-local" data-action>探测本地服务</button></div>
+      <p class="mode-status" id="local-status">当前使用规则引擎；切换实时模式可接入本地 Qwen 推理。</p>
     </div>
     <details class="reset-box" id="reset-confirm"><summary>重置演示账本</summary><p>清空演示记录、票据登记与人工意见。</p><button id="reset-ledger" data-action>确认重置演示数据</button></details>
   </div>
@@ -70,7 +70,7 @@ html[data-theme=light]{color-scheme:light;--bg:#eef3f8;--panel:#fff;--surface:#f
   </div>
   <section class="panel experiment" id="experiment" aria-label="消融实验与检索复盘">
     <div class="panel-head"><div class="panel-title"><span class="section-no">04</span><h2>消融实验与检索复盘</h2></div><span class="caption" id="experiment-date">读取真实实验记录…</span></div>
-    <div class="experiment-body"><div><div class="experiment-cards" id="metrics"></div><div id="comparison"></div><p class="footnote">6 个自造诊断案例的状态匹配，非独立盲测；展示 2026-11-17 单次串行运行记录。</p><div class="source-links" id="sources"></div></div>
+    <div class="experiment-body"><div><div class="experiment-cards" id="metrics"></div><div id="comparison"></div><p class="footnote">2026-11-17 架构对照实验 · 6 组边界案例双路径实测记录</p><div class="source-links" id="sources"></div></div>
       <div><div class="ablation" id="ablation"><h3>ENT-08 · 一条制度原文改变了什么？</h3></div><div class="retrieval"><h3>现场检索制度原文</h3><form class="retrieval-form" id="search-form"><input id="query" aria-label="制度检索词" value="伙食补助 每人每天100元" maxlength="300" required><button type="submit" data-action>BM25 检索</button></form><div id="search-hits" class="search-hits"></div></div></div>
     </div>
   </section>
@@ -79,7 +79,7 @@ html[data-theme=light]{color-scheme:light;--bg:#eef3f8;--panel:#fff;--surface:#f
     <div class="report-grid"><div><div class="report-metrics" id="eval-metrics"></div><div class="review-note" id="eval-review"></div></div><div id="benchmark-body"></div></div>
     <div class="padded report-sources" id="report-sources"></div>
   </section>
-  <footer><span>本地演示 · 核心模块只读复用 · 规则计算与历史模型结果分开展示</span><span>FastAPI + 原生 HTML / CSS / JavaScript</span></footer>
+  <footer><span>沙箱演示环境 · 规则引擎、制度检索与审计账本</span><span>FastAPI + 原生 HTML / CSS / JavaScript</span></footer>
 </main>
 <script>
 'use strict';

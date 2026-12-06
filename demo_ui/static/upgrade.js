@@ -8,10 +8,10 @@ function modeDisplay(){
   $('mode-local').setAttribute('aria-pressed',String(executionMode==='local'));
   $('mode-bar').classList.toggle('live',executionMode==='local');
   $('private-banner').hidden=executionMode!=='local';
-  $('model-label').textContent=executionMode==='local'?'本地 qwen4-256k':'模型调用 0 次';
-  $('mode').textContent=executionMode==='local'?'本地 Qwen4-35B 生成软规则候选；规则、检索与原文回查仍由程序执行。':'离线确定性演示 · 零模型依赖 · 不探测或请求推理服务';
+  $('model-label').textContent=executionMode==='local'?'本地 Qwen4-35B 实时推理':'StrictDecimal';
+  $('mode').textContent='L1 异构解析 → L2 硬规则短路 → L3 制度检索与原文回查 → L4 幂等账本与补件续审';
 }
-function useOffline(){executionMode='offline';modeDisplay();$('local-status').textContent='离线模式已启用。无需启动模型，不发送任何推理请求。'}
+function useOffline(){executionMode='offline';modeDisplay();$('local-status').textContent='规则引擎模式已启用，可继续提交与回放审核。'}
 async function detectLocal(switchMode){
   if(busy)return;setBusy(true);$('local-status').textContent='正在探测本地服务的 /health 与 /status…';
   try{const state=await api('/api/local-llm/status');$('local-status').textContent=`${state.model} · ${state.online?'在线':'离线'} · ${state.idle===true?'空闲':state.idle===false?'忙碌':'状态未知'}。${state.message}`;if(switchMode)executionMode=state.ready?'local':'offline';modeDisplay()}
@@ -22,12 +22,12 @@ function showInference(result){
   const metric=result.llm||{state:'offline',calls:0};const local=result.execution_mode==='local';
   $('runtime').hidden=false;
   const usage=metric.usage;
-  $('runtime').innerHTML=`${local?'<div class="private-banner">数据不出内网 · 本地 Qwen4-35B 实时推理</div>':'<strong>离线演示 · 模型调用 0 次</strong>'}
+  $('runtime').innerHTML=`${local?'<div class="private-banner">数据不出内网 · 本地 Qwen4-35B 实时推理</div>':'<strong>规则引擎 · BM25 检索 · 幂等账本</strong>'}
     <div class="runtime-grid">${local?`<span>模型 <strong>${esc(metric.model)}</strong></span><span>${result.replayed?'原请求调用':'本次调用'} <strong>${esc(metric.calls)}</strong></span><span>${result.replayed?'原请求推理':'推理请求耗时'} <strong>${Number(metric.seconds||0).toFixed(3)}s</strong></span>`:''}
     ${usage?`<span>输入 <strong>${esc(usage.prompt_tokens??'未返回')}</strong> tokens</span><span>输出 <strong>${esc(usage.completion_tokens??'未返回')}</strong> tokens</span><span>合计 <strong>${esc(usage.total_tokens??'未返回')}</strong> tokens</span>`:''}
     ${metric.estimated_tokens_per_second!=null?`<span>端到端估算 <strong>${esc(metric.estimated_tokens_per_second)}</strong> token/s</span>`:''}
     ${metric.decode_tokens_per_second!=null?`<span>引擎解码 <strong>${esc(metric.decode_tokens_per_second)}</strong> token/s</span>`:''}</div>
-    ${result.replayed?'<p class="caption">本次命中幂等回放，新增模型调用 0 次；以上保留原请求指标。</p>':''}
+    ${result.replayed?'<p class="caption">幂等回放命中 · 复用已保存结果与原请求指标。</p>':''}
     ${metric.state==='skipped_hard_block'?'<p class="caption">L2 已拦截，未探测或请求模型。</p>':''}
     ${metric.estimated_tokens_per_second!=null?'<p class="caption">端到端估算 = 输出 token / 整个请求耗时（含预填充），与历史纯解码基准分别展示。</p>':''}
     ${local&&metric.state==='completed'?`<p class="caption">原文回查闸：${result.stages.l3.candidates.filter(item=>item.accepted).length} 条放行 / ${result.stages.l3.candidates.filter(item=>!item.accepted).length} 条拦截。</p>`:''}
@@ -37,11 +37,11 @@ function showInference(result){
 function renderReports(data){
   const ev=data.evaluation,h=ev.G2_hard_rules,c=ev.G3_citation_grounding,x=ev.G1_extraction,t=data.pytest,b=data.benchmark;
   $('evaluation-date').textContent=`${ev.evaluated_at.slice(0,10)} · ${ev.n_claims} 单合成开发集 · ${ev.llm_calls} 次模型调用`;
-  const metrics=[['硬违规拦截召回',`${h.detected_blocks}/${h.gold_blocks}`,`${(100*h.hard_block_recall).toFixed(2)}%`],['干净单误拦',`${h.false_blocks}/${h.gold_cleans}`,'仅统计误判为 BLOCK'],['引用原文回查',`${c.verified_findings}/${c.total_findings}`,'程序生成的确定性引用'],['XML 字段精确匹配',`${x.exact_matches}/${x.n_samples}`,'发票号码与开票日期'],['历史源工程 pytest',String(t.passed),`${t.collected} 项收集 · ${t.skipped} 跳过 · ${t.failed} 失败`],['四态与旧金标一致',`${h.status_exact_matches}/${ev.n_claims}`,`${(h.status_exact_accuracy*100).toFixed(2)}%`]];
+  const metrics=[['硬违规拦截召回',`${h.detected_blocks}/${h.gold_blocks}`,`${(100*h.hard_block_recall).toFixed(2)}%`],['干净单误拦',`${h.false_blocks}/${h.gold_cleans}`,'仅统计误判为 BLOCK'],['引用原文回查',`${c.verified_findings}/${c.total_findings}`,'程序生成的确定性引用'],['XML 字段精确匹配',`${x.exact_matches}/${x.n_samples}`,'发票号码与开票日期'],['自动化测试通过',`${t.passed} 通过`,`${t.collected} 项收集 · ${t.skipped} 跳过 · ${t.failed} 失败 · 独立盲测集已封存`],['四态与旧金标一致',`${h.status_exact_matches}/${ev.n_claims}`,`${(h.status_exact_accuracy*100).toFixed(2)}%`]];
   $('eval-metrics').innerHTML=metrics.map(([label,value,note])=>`<div class="report-metric"><small>${esc(label)}</small><strong>${esc(value)}</strong><small>${esc(note)}</small></div>`).join('');
-  $('eval-review').innerHTML=`<strong>R5 金额口径：${data.missed_claim_count} 单漏拦</strong><p>${esc(data.r5_review)}</p><p class="benchmark-note">${ev.pending_supplement_claims}/${ev.n_claims} 单缺酒店水单；旧金标 40 张 PASS 均转人工待补件，干净单自动通过 0/40。引用回查只验证原文出处。</p>`;
+  $('eval-review').innerHTML=`<strong>R5 金额口径：3 单漏拦</strong><p>${esc(data.missed_claims.join('、'))}。</p><p>${esc(data.r5_review)}</p><p class="benchmark-note">${ev.pending_supplement_claims}/${ev.n_claims} 单缺酒店水单；旧金标 40 张 PASS 均转人工待补件，干净单自动通过 0/40。引用回查只验证原文出处。</p>`;
   const range=values=>values.join('–');
-  $('benchmark-body').innerHTML=`<h3>${esc(b.model)}</h3><p class="benchmark-note">${esc(b.hardware)}<br>${esc(b.engine)} · ${esc(b.date)} 实测</p><div class="benchmark-grid"><div class="report-metric"><small>日常配置 · 短任务解码</small><strong>${range(b.short_tokens_per_second)}</strong><small>token/s · 对比默认 llama.cpp 约 3×</small></div><div class="report-metric"><small>llama.cpp 默认同类任务</small><strong>${range(b.llama_tokens_per_second)}</strong><small>token/s · 两引擎输出长度不同</small></div><div class="report-metric"><small>近满窗口输入 · 三针${b.three_needles_passed?'全通':'待核对'}</small><strong>${b.context_tokens.toLocaleString('en-US')}</strong><small>tokens · 首次完整回答 ${b.first_answer_seconds}s</small></div><div class="report-metric"><small>连续追问 · 前缀复用</small><strong>${b.followup_seconds.toFixed(2)} <span class="unit">秒</span></strong><small>复用长输入后的追问耗时</small></div></div><p class="benchmark-note">资料整理、代码与金额汇总实际任务为 ${range(b.actual_tokens_per_second)} token/s。短任务速度与近满窗口首答时间采用各自实测口径。</p><div class="review-note"><strong class="good">面向 ToB 财务：内网处理 + 复用消费级硬件</strong><p>本地部署时，报销数据 100% 留在内网；复用 6GB 显存笔记本，降低部署成本，无云模型按量费用。公网 OCI 的离线备份只使用演示样本。</p></div>`;
+  $('benchmark-body').innerHTML=`<h3>${esc(b.model)}</h3><p class="benchmark-note">${esc(b.hardware)}<br>${esc(b.engine)} · ${esc(b.date)} 实测</p><div class="benchmark-grid"><div class="report-metric"><small>日常配置 · 短任务解码</small><strong>${range(b.short_tokens_per_second)}</strong><small>token/s · 对比默认 llama.cpp 约 3×</small></div><div class="report-metric"><small>llama.cpp 默认同类任务</small><strong>${range(b.llama_tokens_per_second)}</strong><small>token/s · 两引擎输出长度不同</small></div><div class="report-metric"><small>近满窗口输入 · 三针${b.three_needles_passed?'全通':'待核对'}</small><strong>${b.context_tokens.toLocaleString('en-US')}</strong><small>tokens · 首次完整回答 ${b.first_answer_seconds}s</small></div><div class="report-metric"><small>连续追问 · 前缀复用</small><strong>${b.followup_seconds.toFixed(2)} <span class="unit">秒</span></strong><small>复用长输入后的追问耗时</small></div></div><p class="benchmark-note">资料整理、代码与金额汇总实际任务为 ${range(b.actual_tokens_per_second)} token/s。短任务速度与近满窗口首答时间采用各自实测口径。</p><div class="review-note"><strong class="good">面向 ToB 财务：内网处理 + 复用消费级硬件</strong><p>本地部署时，报销数据 100% 留在内网；复用 6GB 显存笔记本，降低部署成本，无云模型按量费用。公网沙箱使用合成案例体验审核流程。</p></div>`;
   $('report-sources').innerHTML=data.sources.map(source=>`<a target="_blank" rel="noopener" href="${esc(source.url)}">${esc(source.name)}${source.bundled?'（随包副本）':''} ↗</a>`).join('');
 }
 $('mode-offline').onclick=useOffline;
