@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EInvoice>
+  <Header>
+    <InvoiceNumber>26360110000000000049</InvoiceNumber>
+    <InvoiceType>电子发票（普通发票）</InvoiceType>
+    <IssueDate>2026-08-14</IssueDate>
+    <Issuer>王芳</Issuer>
+  </Header>
+  <Buyer>
+    <Name>杭州云栖智能科技有限公司</Name>
+    <TaxID>91330106MA2H8XQK3T</TaxID>
+  </Buyer>
+  <Seller>
+    <Name>南昌红谷滩文化娱乐有限公司</Name>
+    <TaxID>913601MAC752804E36</TaxID>
+  </Seller>
+  <Items>
+    <Item>
+      <Name>*娱乐服务*KTV包间费</Name>
+      <Spec></Spec>
+      <Unit>项</Unit>
+      <Quantity>1</Quantity>
+      <UnitPrice>830.19</UnitPrice>
+      <Amount>830.19</Amount>
+      <TaxRate>0.06</TaxRate>
+      <TaxAmount>49.81</TaxAmount>
+    </Item>
+  </Items>
+  <Totals>
+    <AmountWithoutTax>830.19</AmountWithoutTax>
+    <TaxAmount>49.81</TaxAmount>
+    <TotalAmountWithTax>880.00</TotalAmountWithTax>
+    <TotalAmountWithTaxInWords>捌佰捌拾元整</TotalAmountWithTaxInWords>
+  </Totals>
+  <Remark></Remark>
+  <Signature>
+    <DigestMethod>SHA-256</DigestMethod>
+    <DigestValue>76944402c12ea761bda53c08264b5351785b34a381cc1b9607ff8d64adfba675</DigestValue>
+  </Signature>
+</EInvoice>

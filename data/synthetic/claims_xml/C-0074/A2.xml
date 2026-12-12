@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EInvoice>
+  <Header>
+    <InvoiceNumber>26450100000000000088</InvoiceNumber>
+    <InvoiceType>电子发票（普通发票）</InvoiceType>
+    <IssueDate>2026-10-14</IssueDate>
+    <Issuer>徐静</Issuer>
+  </Header>
+  <Buyer>
+    <Name>杭州云栖智能科技有限公司</Name>
+    <TaxID>91330106MA2H8XQK3T</TaxID>
+  </Buyer>
+  <Seller>
+    <Name>南宁青秀山旅游发展有限公司</Name>
+    <TaxID>914501MAE5D02FF6D5</TaxID>
+  </Seller>
+  <Items>
+    <Item>
+      <Name>*旅游服务*景区门票</Name>
+      <Spec></Spec>
+      <Unit>项</Unit>
+      <Quantity>1</Quantity>
+      <UnitPrice>245.28</UnitPrice>
+      <Amount>245.28</Amount>
+      <TaxRate>0.06</TaxRate>
+      <TaxAmount>14.72</TaxAmount>
+    </Item>
+  </Items>
+  <Totals>
+    <AmountWithoutTax>245.28</AmountWithoutTax>
+    <TaxAmount>14.72</TaxAmount>
+    <TotalAmountWithTax>260.00</TotalAmountWithTax>
+    <TotalAmountWithTaxInWords>贰佰陆拾元整</TotalAmountWithTaxInWords>
+  </Totals>
+  <Remark></Remark>
+  <Signature>
+    <DigestMethod>SHA-256</DigestMethod>
+    <DigestValue>2a44ee99ec60d8d2d4dcdc96f7cf780e22abb5110c0645fb92ed45d0017472fc</DigestValue>
+  </Signature>
+</EInvoice>

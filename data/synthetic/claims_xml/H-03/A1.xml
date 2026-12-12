@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EInvoice>
+  <Header>
+    <InvoiceNumber>26510100000000000103</InvoiceNumber>
+    <InvoiceType>电子发票（增值税专用发票）</InvoiceType>
+    <IssueDate>2026-06-12</IssueDate>
+    <Issuer>郭小芳</Issuer>
+  </Header>
+  <Buyer>
+    <Name>杭州云栖智能科技有限公司</Name>
+    <TaxID>91330106MA2H8XQK3T</TaxID>
+  </Buyer>
+  <Seller>
+    <Name>四川锦江宾馆有限责任公司</Name>
+    <TaxID>91510100MA62K9L221</TaxID>
+  </Seller>
+  <Items>
+    <Item>
+      <Name>*住宿服务*套房住宿费</Name>
+      <Spec>普通套间</Spec>
+      <Unit>天</Unit>
+      <Quantity>2</Quantity>
+      <UnitPrice>801.89</UnitPrice>
+      <Amount>1603.78</Amount>
+      <TaxRate>0.06</TaxRate>
+      <TaxAmount>96.22</TaxAmount>
+    </Item>
+  </Items>
+  <Totals>
+    <AmountWithoutTax>1603.78</AmountWithoutTax>
+    <TaxAmount>96.22</TaxAmount>
+    <TotalAmountWithTax>1700.00</TotalAmountWithTax>
+    <TotalAmountWithTaxInWords>壹仟柒佰元整</TotalAmountWithTaxInWords>
+  </Totals>
+  <Remark></Remark>
+  <Signature>
+    <DigestMethod>SHA-256</DigestMethod>
+    <DigestValue>bf27444cbddde3ce846b7cbf3b5d26a1128d0fd035e4fe7815d457cccb199a08</DigestValue>
+  </Signature>
+</EInvoice>

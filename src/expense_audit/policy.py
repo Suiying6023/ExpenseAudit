@@ -3,7 +3,7 @@
 `travel_policy_v2026.md` 是审核系统的唯一制度依据。本模块负责：
 
 1. 把 markdown 解析成 `clause_id -> Clause`，条款正文**逐字保留**（以 `>` 开头的注解行剔除）。
-2. 提供 `quote_ok(clause_id, quote)`——`verifier.py` 的防幻觉核心：
+2. 提供 `quote_ok(clause_id, quote)`，供 `verifier.py` 回查制度原文：
    LLM 声称"依据 §531-12 的这句话"，本函数检查这句话是否真的在该条款正文里。
 3. 提供 `locate(quote)`——反查一句话属于哪些条款，用于发现"引对了原文但写错了条款号"。
 

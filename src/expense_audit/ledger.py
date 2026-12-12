@@ -1,18 +1,4 @@
-"""SQLite 幂等审计状态机、跨单票据查重台账与人工复核留痕（只审不改）。
-
-本模块支撑三项生产级后端与风控诉求：
-1. **幂等状态机（`audit_runs`）**：支持 `Idempotency-Key`。状态转换严格遵循
-   `INIT -> RUNNING -> DONE / FAILED`（使用 `BEGIN IMMEDIATE` 写锁保证并发原子性）：
-   - 已 `DONE` 的 key 直接回放缓存结论，不重复扣费或重复写台账；
-   - 正在 `RUNNING` 的并发请求抛 `AuditInProgressError`（HTTP 409）；
-   - `FAILED` 允许同一 key 安全重入修复。
-2. **跨单票据查重台账（`seen_invoices`，服务于 `§ENT-07` / 硬规则 `R3`）**：
-   同时索引 20 位发票号码（`invoice_number`）与原始附件 `file_sha256`，
-   防止同一张数电票或同一张手机照片改文件名后跨报销单重复提交。
-3. **人工复核审计轨（`human_reviews`，服务于 `L4` 闭环）**：
-   人工复核结论（`APPROVED` / `REJECTED`）以追加日志形式独立存储，
-   **永不覆写** AI 原始 `verdict_json`，满足财务内控“只审不改、全程可追溯”。
-"""
+"""SQLite 幂等状态机、跨单发票查重与追加式人工复核记录。"""
 from __future__ import annotations
 
 import json
@@ -359,23 +345,27 @@ class AuditLedger:
         reviewer: str,
         decision: str,
         comment: str,
+        expected_material_version: int | None = None,
     ) -> dict[str, Any]:
         if decision not in ("APPROVED", "REJECTED"):
             raise ValueError(f"decision 必须为 APPROVED 或 REJECTED，收到: {decision!r}")
         if not comment or not comment.strip():
             raise ValueError("人工复核必须填写书面复核意见 comment")
-        record = self.get_claim_record(claim_id)
-        if record is None:
-            raise KeyError(f"未找到报销单 {claim_id!r} 的预审记录")
-        now = self._now_iso()
-        self._conn.execute(
-            "INSERT INTO human_reviews (claim_id, reviewer, decision, comment, reviewed_at, material_version) "
-            "VALUES (?, ?, ?, ?, ?, ?)",
-            (claim_id, reviewer.strip(), decision, comment.strip(), now, record["material_version"]),
-        )
-        updated = self.get_claim_record(claim_id)
-        assert updated is not None
-        return updated
+        with self._lock:
+            record = self.get_claim_record(claim_id)
+            if record is None:
+                raise KeyError(f"未找到报销单 {claim_id!r} 的预审记录")
+            if expected_material_version is not None and expected_material_version != record["material_version"]:
+                raise AuditConflictError("仅允许对最新材料版本提交人工复核，请刷新页面")
+            now = self._now_iso()
+            self._conn.execute(
+                "INSERT INTO human_reviews (claim_id, reviewer, decision, comment, reviewed_at, material_version) "
+                "VALUES (?, ?, ?, ?, ?, ?)",
+                (claim_id, reviewer.strip(), decision, comment.strip(), now, record["material_version"]),
+            )
+            updated = self.get_claim_record(claim_id)
+            assert updated is not None
+            return updated
 
     def close(self) -> None:
         self._conn.close()

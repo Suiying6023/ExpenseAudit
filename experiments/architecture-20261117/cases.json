@@ -4,8 +4,19 @@
     "expected_status": "PASS",
     "expected_rule": null,
     "reason": "批准的3天行程，每天100元，无需票据",
-    "claim_summary": {
+    "claim": {
+      "claim_id": "E01",
       "submitted_at": "2026-11-12",
+      "company": {
+        "name": "实验公司",
+        "tax_id": "DEMO-COMPANY"
+      },
+      "employee": {
+        "employee_id": "DEMO-1",
+        "name": "测试员工",
+        "level": "staff",
+        "department": "研发"
+      },
       "trip": {
         "origin_city": "上海",
         "destination_city": "杭州",
@@ -32,8 +43,19 @@
     "expected_status": "BLOCK",
     "expected_rule": "R2",
     "reason": "明细300元却申报301元",
-    "claim_summary": {
+    "claim": {
+      "claim_id": "E02",
       "submitted_at": "2026-11-12",
+      "company": {
+        "name": "实验公司",
+        "tax_id": "DEMO-COMPANY"
+      },
+      "employee": {
+        "employee_id": "DEMO-1",
+        "name": "测试员工",
+        "level": "staff",
+        "department": "研发"
+      },
       "trip": {
         "origin_city": "上海",
         "destination_city": "杭州",
@@ -60,8 +82,19 @@
     "expected_status": "BLOCK",
     "expected_rule": "R6",
     "reason": "3天伙食明细与总额均301元，超过300元上限",
-    "claim_summary": {
+    "claim": {
+      "claim_id": "E03",
       "submitted_at": "2026-11-12",
+      "company": {
+        "name": "实验公司",
+        "tax_id": "DEMO-COMPANY"
+      },
+      "employee": {
+        "employee_id": "DEMO-1",
+        "name": "测试员工",
+        "level": "staff",
+        "department": "研发"
+      },
       "trip": {
         "origin_city": "上海",
         "destination_city": "杭州",
@@ -88,8 +121,19 @@
     "expected_status": "WARN",
     "expected_rule": "S2",
     "reason": "仅写办事，需明确公务目的",
-    "claim_summary": {
+    "claim": {
+      "claim_id": "E04",
       "submitted_at": "2026-11-12",
+      "company": {
+        "name": "实验公司",
+        "tax_id": "DEMO-COMPANY"
+      },
+      "employee": {
+        "employee_id": "DEMO-1",
+        "name": "测试员工",
+        "level": "staff",
+        "department": "研发"
+      },
       "trip": {
         "origin_city": "上海",
         "destination_city": "杭州",
@@ -116,8 +160,19 @@
     "expected_status": "WARN",
     "expected_rule": "S4",
     "reason": "11月行程次年2月补报，超30日且不在豁免窗口",
-    "claim_summary": {
+    "claim": {
+      "claim_id": "E05",
       "submitted_at": "2027-02-15",
+      "company": {
+        "name": "实验公司",
+        "tax_id": "DEMO-COMPANY"
+      },
+      "employee": {
+        "employee_id": "DEMO-1",
+        "name": "测试员工",
+        "level": "staff",
+        "department": "研发"
+      },
       "trip": {
         "origin_city": "上海",
         "destination_city": "杭州",
@@ -144,8 +199,19 @@
     "expected_status": "HUMAN_REVIEW",
     "expected_rule": "S5",
     "reason": "住宿只有发票，缺结账单",
-    "claim_summary": {
+    "claim": {
+      "claim_id": "E06",
       "submitted_at": "2026-11-12",
+      "company": {
+        "name": "实验公司",
+        "tax_id": "DEMO-COMPANY"
+      },
+      "employee": {
+        "employee_id": "DEMO-1",
+        "name": "测试员工",
+        "level": "staff",
+        "department": "研发"
+      },
       "trip": {
         "origin_city": "上海",
         "destination_city": "杭州",
@@ -169,7 +235,8 @@
       "attachments": [
         {
           "att_id": "A1",
-          "kind": "einvoice_xml"
+          "kind": "einvoice_xml",
+          "file": "hotel.xml"
         }
       ]
     }

@@ -1,4 +1,4 @@
-"""L1/L3 验收测试：图片 OCR 字段回查 `receipt_ocr.py` + 软规则引用验真 `rag_soft/verifier.py`。"""
+"""Stage 3 黑盒验收测试：图片 OCR 字段回查 `receipt_ocr.py` + 软规则引用验真 `rag_soft/verifier.py`。"""
 from __future__ import annotations
 
 import json
@@ -13,8 +13,48 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
 from expense_audit.llm_client import ResilientLLMClient
-from expense_audit.policy import load_policy
-from expense_audit.rag_soft.policy_rag import CandidateSoftFinding
+from expense_audit.policy import load_policy, parse_policy
+from expense_audit.rag_soft.policy_rag import CandidateSoftFinding, SoftRuleAgent
+
+
+@pytest.mark.parametrize("text,message", [
+    ("### §ENT-01\n正文\n### §ENT-01\n重复\n", "重复定义"),
+    ("### §ENT-01\n> 只有注解\n", "正文为空"),
+])
+def test_policy_rejects_duplicate_or_empty_clauses(text, message):
+    with pytest.raises(ValueError, match=message):
+        parse_policy(text)
+
+
+def test_policy_quotes_ignore_whitespace_but_not_annotations_or_punctuation():
+    book = parse_policy("### §ENT-01\n费用（含税）\n 据实报销。\n> 仅供解释\n")
+    assert book.get("ENT-01").body == "费用（含税）\n 据实报销。"
+    assert book.quote_ok("ENT-01", "费用（含税）据实报销。")
+    assert not book.quote_ok("ENT-01", "仅供解释")
+    assert not book.quote_ok("ENT-01", "费用(含税)据实报销。")
+    assert not book.quote_ok("ENT-01", " \n\t")
+
+
+@pytest.mark.parametrize("payload", [
+    {"findings": [None]},
+    {"findings": ["invalid"]},
+    {"findings": [1]},
+    {"findings": [[]]},
+    {"findings": [{}]},
+    {"findings": [{"rule_id": "S1", "severity": [], "policy_clause_id": "ENT-05",
+                   "policy_quote": "住宿费超过限额标准的", "message": "提请审批"}]},
+    {"findings": None},
+    [{"findings": []}],
+])
+def test_soft_agent_malformed_findings_degrade_to_human(payload):
+    def transport(_payload):
+        return {"choices": [{"message": {"content": json.dumps(payload)}}]}
+
+    result = SoftRuleAgent(ResilientLLMClient(transport=transport)).evaluate({"claim_id": "C-BAD-JSON"})
+    assert result.degraded_to_human is True
+    assert result.candidates == []
+    assert result.degrade_reason
+    assert result.trace[-1].action == "error_fallback"
 
 
 class TestStage3Verifier:
@@ -22,11 +62,11 @@ class TestStage3Verifier:
     def _load_verifier(self):
         self.schemas = pytest.importorskip(
             "expense_audit.schemas",
-            reason="缺少依赖模块 src/expense_audit/schemas.py",
+            reason="缺少 expense_audit.schemas",
         )
         self.v_mod = pytest.importorskip(
             "expense_audit.rag_soft.verifier",
-            reason="缺少依赖模块 src/expense_audit/rag_soft/verifier.py",
+            reason="缺少 expense_audit.rag_soft.verifier",
         )
         self.book = load_policy()
 
@@ -75,11 +115,11 @@ class TestStage3ReceiptOcr:
     def _load_ocr(self):
         self.schemas = pytest.importorskip(
             "expense_audit.schemas",
-            reason="缺少依赖模块 src/expense_audit/schemas.py",
+            reason="缺少 expense_audit.schemas",
         )
         self.ocr_mod = pytest.importorskip(
             "expense_audit.extractors.receipt_ocr",
-            reason="缺少依赖模块 src/expense_audit/extractors/receipt_ocr.py",
+            reason="缺少 expense_audit.extractors.receipt_ocr",
         )
 
     def test_grounded_amount_keeps_high_confidence_and_bbox(self, tmp_path: Path):
@@ -121,6 +161,22 @@ class TestStage3ReceiptOcr:
         assert doc.confidence >= 0.8
         assert "total_amount" in doc.field_grounding
         assert doc.field_grounding["total_amount"].bbox is not None
+
+    def test_amount_substring_does_not_match_ocr_token(self, tmp_path: Path):
+        img = tmp_path / "receipt.jpg"
+        img.write_bytes(b"receipt")
+
+        def llm_transport(_payload):
+            return {"choices": [{"message": {"content": json.dumps({"total_amount": "88"})}}]}
+
+        doc = self.ocr_mod.extract_receipt_image(
+            img,
+            llm_client=ResilientLLMClient(transport=llm_transport),
+            ocr_runner=lambda _p: [{"text": "应付金额：¥880.00", "confidence": 0.98}],
+        )
+        assert doc.total_amount == Decimal("88")
+        assert doc.confidence == 0.5
+        assert "total_amount" not in doc.field_grounding
 
     def test_hallucinated_amount_not_in_ocr_boxes_downgrades_confidence_below_0_8(self, tmp_path: Path):
         img = tmp_path / "blurry.jpg"

@@ -204,7 +204,7 @@ def test_policy_bm25_and_bounded_soft_agent():
         }
 
     agent = SoftRuleAgent(ResilientLLMClient(transport=two_step_transport), max_steps=3)
-    res = agent.evaluate({"claim_id": "C-DEMO", "explanation": "临时峰会周边房满"})
+    res = agent.evaluate({"claim_id": "C-TEST", "explanation": "临时峰会周边房满"})
     assert not res.degraded_to_human
     assert res.steps_used == 2
     assert len(res.candidates) == 1
@@ -220,6 +220,21 @@ def test_policy_bm25_and_bounded_soft_agent():
 
 
 # ---- 5. FastAPI Service: 探针、幂等回放与人工复核留痕 ----
+def test_fastapi_db_path_environment_and_memory_default(monkeypatch, tmp_path):
+    db_path = tmp_path / "audit_ledger.sqlite3"
+    for value in (str(db_path), "", None):
+        if value is None:
+            monkeypatch.delenv("EXPENSE_AUDIT_DB_PATH", raising=False)
+        else:
+            monkeypatch.setenv("EXPENSE_AUDIT_DB_PATH", value)
+        ledger = create_app(llm_client_factory=lambda: None).state.ledger
+        try:
+            assert ledger.db_path == (value or ":memory:")
+        finally:
+            ledger.close()
+    assert db_path.is_file()
+
+
 def test_fastapi_endpoints_idempotency_and_human_review():
     exec_calls = 0
 
@@ -265,10 +280,10 @@ def test_fastapi_endpoints_idempotency_and_human_review():
 def test_default_http_pipeline_replay_and_cross_claim_duplicate(monkeypatch):
     monkeypatch.setenv("EXPENSE_AUDIT_ALLOW_LIVE_LLM", "0")
     payload = {
-        "claim_id": "http-demo-1",
+        "claim_id": "http-claim-1",
         "submitted_at": "2026-09-15",
         "company": {"name": "杭州云栖智能科技有限公司", "tax_id": "91330106MA2H8XQK3T"},
-        "employee": {"employee_id": "demo", "name": "合成样本", "level": "director", "department": "测试"},
+        "employee": {"employee_id": "E-TEST", "name": "合成样本", "level": "director", "department": "测试"},
         "trip": {
             "origin_city": "上海", "destination_city": "杭州",
             "start_date": "2026-09-07", "end_date": "2026-09-09", "purpose": "合成测试",
@@ -284,14 +299,14 @@ def test_default_http_pipeline_replay_and_cross_claim_duplicate(monkeypatch):
     }
     app = create_app()
     client = TestClient(app)
-    headers = {"Idempotency-Key": "http-demo-key"}
+    headers = {"Idempotency-Key": "http-claim-key"}
 
     first = client.post("/claims/audit", json=payload, headers=headers)
     assert first.status_code == 200
     assert first.json()["verdict"]["status"] == "HUMAN_REVIEW"
     assert first.json()["verdict"]["workflow_status"] == "PENDING_SUPPLEMENT"
     assert first.json()["verdict"]["soft_rules_status"] == "unavailable"
-    assert first.json()["verdict"]["idempotency_key"] == "http-demo-key"
+    assert first.json()["verdict"]["idempotency_key"] == "http-claim-key"
     assert first.json()["idempotent_replay"] is False
 
     replay = client.post("/claims/audit", json=payload, headers=headers)
@@ -302,8 +317,8 @@ def test_default_http_pipeline_replay_and_cross_claim_duplicate(monkeypatch):
     assert app.state.ledger._conn.execute("SELECT COUNT(*) FROM seen_invoices").fetchone()[0] == 1
 
     duplicate = client.post(
-        "/claims/audit", json={**payload, "claim_id": "http-demo-2"},
-        headers={"Idempotency-Key": "http-demo-other-key"},
+        "/claims/audit", json={**payload, "claim_id": "http-claim-2"},
+        headers={"Idempotency-Key": "http-claim-other-key"},
     )
     assert duplicate.status_code == 200
     assert duplicate.json()["verdict"]["status"] == "BLOCK"
@@ -311,6 +326,6 @@ def test_default_http_pipeline_replay_and_cross_claim_duplicate(monkeypatch):
 
     invalid = client.post(
         "/claims/audit", json={**payload, "claimed_total": 848.0},
-        headers={"Idempotency-Key": "http-demo-invalid"},
+        headers={"Idempotency-Key": "http-claim-invalid"},
     )
     assert invalid.status_code == 422

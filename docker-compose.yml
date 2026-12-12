@@ -1,0 +1,18 @@
+services:
+  expense-audit-api:
+    build: .
+    container_name: expense-audit-api
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      EXPENSE_AUDIT_ALLOW_LIVE_LLM: "${EXPENSE_AUDIT_ALLOW_LIVE_LLM:-0}"
+      EXPENSE_AUDIT_BASE_URL: "${EXPENSE_AUDIT_BASE_URL:-https://api.openai.com/v1}"
+      EXPENSE_AUDIT_MODEL: "${EXPENSE_AUDIT_MODEL:-muse}"
+      EXPENSE_AUDIT_API_KEY: "${EXPENSE_AUDIT_API_KEY:-}"
+      EXPENSE_AUDIT_DB_PATH: "${EXPENSE_AUDIT_DB_PATH:-/app/runtime/audit_ledger.sqlite3}"
+    volumes:
+      - expense_audit_state:/app/runtime
+    restart: unless-stopped
+
+volumes:
+  expense_audit_state:

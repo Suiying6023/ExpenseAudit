@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EInvoice>
+  <Header>
+    <InvoiceNumber>26310110000000000001</InvoiceNumber>
+    <InvoiceType>电子发票（普通发票）</InvoiceType>
+    <IssueDate>2026-06-01</IssueDate>
+    <Issuer>周静</Issuer>
+  </Header>
+  <Buyer>
+    <Name>杭州云栖智能科技有限公司</Name>
+    <TaxID>91330106MA2H8XQK3T</TaxID>
+  </Buyer>
+  <Seller>
+    <Name>中国铁路上海局集团有限公司</Name>
+    <TaxID>913101MA89513C1C90</TaxID>
+  </Seller>
+  <Items>
+    <Item>
+      <Name>*运输服务*铁路旅客运输服务</Name>
+      <Spec>二等座</Spec>
+      <Unit>张</Unit>
+      <Quantity>1</Quantity>
+      <UnitPrice>66.97</UnitPrice>
+      <Amount>66.97</Amount>
+      <TaxRate>0.09</TaxRate>
+      <TaxAmount>6.03</TaxAmount>
+    </Item>
+  </Items>
+  <Totals>
+    <AmountWithoutTax>66.97</AmountWithoutTax>
+    <TaxAmount>6.03</TaxAmount>
+    <TotalAmountWithTax>73.00</TotalAmountWithTax>
+    <TotalAmountWithTaxInWords>柒拾叁元整</TotalAmountWithTaxInWords>
+  </Totals>
+  <Remark></Remark>
+  <Signature>
+    <DigestMethod>SHA-256</DigestMethod>
+    <DigestValue>aa598abeb19ce415f9cd500d4be7b90113f2b3fa3d860a4b57726f4f45f88819</DigestValue>
+  </Signature>
+</EInvoice>

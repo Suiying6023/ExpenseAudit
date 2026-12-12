@@ -1,15 +1,17 @@
-"""FastAPI 预审与人工复核服务（幂等键 + 结构化链路追踪）。
+"""FastAPI 预审、补件续审与人工复核服务。
 
-端点契约：
-- `GET /healthz`：返回服务状态与制度条款数。
-- `POST /claims/audit`：要求 `Idempotency-Key` 请求头；通过 `AuditLedger` 实现并发互斥与幂等回放。
-- `GET /claims/{claim_id}`：查询 AI 预审原始结论与人工复核历史。
-- `POST /claims/{claim_id}/human-review`：提交人工复核意见（`APPROVED` / `REJECTED`），只追加不篡改。
+主要接口：
+- `GET /healthz`：服务健康检查与已加载制度条款数。
+- `POST /claims/audit`：报销单初审，要求 `Idempotency-Key` 请求头。
+- `POST /claims/{claim_id}/supplement`：补充酒店水单并按递增 `material_version` 续审。
+- `GET /claims/{claim_id}`：查询当前版本裁决、历史版本记录与人工复核意见。
+- `POST /claims/{claim_id}/human-review`：追加人工复核意见（`APPROVED` / `REJECTED`），不覆盖原裁决。
 """
 from __future__ import annotations
 
 import uuid
 import json
+import os
 from functools import partial
 from pathlib import Path
 from typing import Any, Callable, Literal
@@ -28,6 +30,7 @@ class HumanReviewRequest(BaseModel):
     reviewer: str = Field(..., min_length=1, description="复核人标识，如 finance_li")
     decision: str = Field(..., pattern="^(APPROVED|REJECTED)$")
     comment: str = Field(..., min_length=2, description="必填书面复核意见")
+    material_version: int | None = Field(default=None, ge=1, strict=True)
 
 
 class SupplementAttachment(AttachmentRef):
@@ -43,7 +46,7 @@ class SupplementRequest(BaseModel):
 
 
 def _default_pipeline_bridge(
-    claim_payload: dict[str, Any],
+    claim_payload: ExpenseClaim | dict[str, Any],
     ledger: AuditLedger,
     idempotency_key: str,
     *,
@@ -55,7 +58,7 @@ def _default_pipeline_bridge(
     from .schemas import ExpenseClaim
 
     try:
-        claim_obj = ExpenseClaim.model_validate(claim_payload)
+        claim_obj = claim_payload if isinstance(claim_payload, ExpenseClaim) else ExpenseClaim.model_validate(claim_payload)
     except ValidationError as exc:
         raise HTTPException(status_code=422, detail=exc.errors(include_context=False)) from None
     verdict = audit_claim(claim_obj, ledger=ledger, llm_client=llm_client, data_root=data_root)
@@ -65,17 +68,19 @@ def _default_pipeline_bridge(
 
 def create_app(
     *,
-    db_path: str | Path = ":memory:",
+    db_path: str | Path | None = None,
     ledger: AuditLedger | None = None,
     audit_fn: AuditFn | None = None,
     llm_client_factory: Callable[[], ResilientLLMClient | None] | None = None,
     data_root: str | Path | None = None,
 ) -> FastAPI:
     app = FastAPI(
-        title="Expense Audit Compliance Engine",
+        title="Expense Audit",
         version="0.9.0",
-        description="差旅报销多模态预审与合规引擎（分层确定性门禁 + 有界软规则 + 人工复核闭环）",
+        description="企业差旅报销预审服务：硬规则拦截、软规则原文回查、补件续审与人工复核留痕",
     )
+    if ledger is None and db_path is None:
+        db_path = os.environ.get("EXPENSE_AUDIT_DB_PATH") or ":memory:"
     active_ledger = ledger or AuditLedger(db_path)
     active_audit_fn = audit_fn or partial(
         _default_pipeline_bridge,
@@ -114,9 +119,11 @@ def create_app(
         claim_payload: dict[str, Any], response: Response,
         idempotency_key: str, trace_id: str, material_version: int,
     ) -> dict[str, Any]:
+        audit_input: ExpenseClaim | dict[str, Any] = claim_payload
         if audit_fn is None:
             try:
-                claim_payload = ExpenseClaim.model_validate(claim_payload).model_dump(mode="json")
+                audit_input = ExpenseClaim.model_validate(claim_payload)
+                claim_payload = audit_input.model_dump(mode="json")
             except ValidationError as exc:
                 raise HTTPException(status_code=422, detail=exc.errors(include_context=False)) from None
         claim_id = str(claim_payload["claim_id"])
@@ -146,7 +153,7 @@ def create_app(
 
         response.headers["X-Idempotent-Replay"] = "false"
         try:
-            verdict_dict = active_audit_fn(claim_payload, active_ledger, idempotency_key.strip())
+            verdict_dict = active_audit_fn(audit_input, active_ledger, idempotency_key.strip())
             verdict_dict["material_version"] = material_version
             active_ledger.mark_done(idempotency_key.strip(), verdict_dict)
             return {
@@ -203,9 +210,12 @@ def create_app(
                 reviewer=body.reviewer,
                 decision=body.decision,
                 comment=body.comment,
+                expected_material_version=body.material_version,
             )
         except KeyError as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from None
+        except AuditConflictError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from None
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from None
 

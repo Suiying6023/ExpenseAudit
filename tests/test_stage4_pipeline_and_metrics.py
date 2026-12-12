@@ -1,4 +1,4 @@
-"""L4 流水线与质量门禁指标验收测试：`pipeline.py` + `eval/metrics.py`。"""
+"""Stage 4 黑盒验收测试：四态幂等流水线 `pipeline.py` + 三道闸指标公式 `eval/metrics.py`。"""
 from __future__ import annotations
 
 import json
@@ -23,9 +23,25 @@ class TestStage4Metrics:
     def _load_metrics(self):
         self.metrics = pytest.importorskip(
             "eval.metrics",
-            reason="缺少依赖模块 eval/metrics.py",
+            reason="缺少 eval.metrics",
         )
         self.book = load_policy()
+
+    @pytest.mark.parametrize("detected,false_blocks,passed", [
+        (19, 1, True),
+        (18, 1, False),
+        (19, 2, False),
+    ])
+    def test_g2_recall_and_false_block_thresholds(self, detected, false_blocks, passed):
+        gold = [{"claim_id": str(i), "expected_status": "BLOCK" if i < 20 else "PASS"}
+                for i in range(40)]
+        predictions = [
+            {"claim_id": str(i),
+             "status": "BLOCK" if i < detected or 20 <= i < 20 + false_blocks else "PASS"}
+            for i in range(40)
+        ]
+        result = self.metrics.compute_g2_rule_metrics(gold, predictions)
+        assert result["passed"] is passed
 
     def test_g1_g2_g3_metric_denominators_and_gates(self):
         # G1
@@ -76,11 +92,11 @@ class TestStage4Pipeline:
     def _load_pipeline(self):
         self.schemas = pytest.importorskip(
             "expense_audit.schemas",
-            reason="缺少依赖模块 src/expense_audit/schemas.py",
+            reason="缺少 expense_audit.schemas",
         )
         self.pipeline = pytest.importorskip(
             "expense_audit.pipeline",
-            reason="缺少依赖模块 src/expense_audit/pipeline.py",
+            reason="缺少 expense_audit.pipeline",
         )
 
     def test_pipeline_clean_claim_idempotency_and_second_submission_r3_block(self):

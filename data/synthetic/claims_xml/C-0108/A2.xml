@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EInvoice>
+  <Header>
+    <InvoiceNumber>26120100000000000128</InvoiceNumber>
+    <InvoiceType>电子发票（普通发票）</InvoiceType>
+    <IssueDate>2026-12-11</IssueDate>
+    <Issuer>陈立</Issuer>
+  </Header>
+  <Buyer>
+    <Name>杭州云栖智能科技有限公司</Name>
+    <TaxID>91330106MA2H8XQK3T</TaxID>
+  </Buyer>
+  <Seller>
+    <Name>天津和平海河餐饮有限公司</Name>
+    <TaxID>911201MA7265D15A88</TaxID>
+  </Seller>
+  <Items>
+    <Item>
+      <Name>*餐饮服务*餐费</Name>
+      <Spec></Spec>
+      <Unit>项</Unit>
+      <Quantity>1</Quantity>
+      <UnitPrice>1132.08</UnitPrice>
+      <Amount>1132.08</Amount>
+      <TaxRate>0.06</TaxRate>
+      <TaxAmount>67.92</TaxAmount>
+    </Item>
+  </Items>
+  <Totals>
+    <AmountWithoutTax>1132.08</AmountWithoutTax>
+    <TaxAmount>67.92</TaxAmount>
+    <TotalAmountWithTax>1200.00</TotalAmountWithTax>
+    <TotalAmountWithTaxInWords>壹仟贰佰元整</TotalAmountWithTaxInWords>
+  </Totals>
+  <Remark></Remark>
+  <Signature>
+    <DigestMethod>SHA-256</DigestMethod>
+    <DigestValue>91c0ed9044b07abcefdbdeb57a8ceb816bc9ad7dca4dae31e951efc197bf81e1</DigestValue>
+  </Signature>
+</EInvoice>

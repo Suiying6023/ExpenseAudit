@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EInvoice>
+  <Header>
+    <InvoiceNumber>26460100000000000120</InvoiceNumber>
+    <InvoiceType>电子发票（普通发票）</InvoiceType>
+    <IssueDate>2026-12-05</IssueDate>
+    <Issuer>李强</Issuer>
+  </Header>
+  <Buyer>
+    <Name>杭州云栖智能科技有限公司</Name>
+    <TaxID>91330106MA2H8XQK3T</TaxID>
+  </Buyer>
+  <Seller>
+    <Name>海口龙华茅台酒经营部</Name>
+    <TaxID>914601MA663F87D7DF</TaxID>
+  </Seller>
+  <Items>
+    <Item>
+      <Name>*商品*饮料</Name>
+      <Spec></Spec>
+      <Unit>项</Unit>
+      <Quantity>1</Quantity>
+      <UnitPrice>1415.09</UnitPrice>
+      <Amount>1415.09</Amount>
+      <TaxRate>0.06</TaxRate>
+      <TaxAmount>84.91</TaxAmount>
+    </Item>
+  </Items>
+  <Totals>
+    <AmountWithoutTax>1415.09</AmountWithoutTax>
+    <TaxAmount>84.91</TaxAmount>
+    <TotalAmountWithTax>1500.00</TotalAmountWithTax>
+    <TotalAmountWithTaxInWords>壹仟伍佰元整</TotalAmountWithTaxInWords>
+  </Totals>
+  <Remark></Remark>
+  <Signature>
+    <DigestMethod>SHA-256</DigestMethod>
+    <DigestValue>9d34f3a4829717b159bd781d2bee23b63c072ba2f1ed22c79c317ea31a1d1bf6</DigestValue>
+  </Signature>
+</EInvoice>

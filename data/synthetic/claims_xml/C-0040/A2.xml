@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EInvoice>
+  <Header>
+    <InvoiceNumber>26350100000000000046</InvoiceNumber>
+    <InvoiceType>电子发票（普通发票）</InvoiceType>
+    <IssueDate>2026-08-11</IssueDate>
+    <Issuer>孙涛</Issuer>
+  </Header>
+  <Buyer>
+    <Name>杭州云栖智能科技有限公司</Name>
+    <TaxID>91330106MA2H8XQK3T</TaxID>
+  </Buyer>
+  <Seller>
+    <Name>福州鼓楼闽江餐饮有限公司</Name>
+    <TaxID>913501MA94F8E7C132</TaxID>
+  </Seller>
+  <Items>
+    <Item>
+      <Name>*餐饮服务*餐费</Name>
+      <Spec></Spec>
+      <Unit>项</Unit>
+      <Quantity>1</Quantity>
+      <UnitPrice>1415.09</UnitPrice>
+      <Amount>1415.09</Amount>
+      <TaxRate>0.06</TaxRate>
+      <TaxAmount>84.91</TaxAmount>
+    </Item>
+  </Items>
+  <Totals>
+    <AmountWithoutTax>1415.09</AmountWithoutTax>
+    <TaxAmount>84.91</TaxAmount>
+    <TotalAmountWithTax>1500.00</TotalAmountWithTax>
+    <TotalAmountWithTaxInWords>壹仟伍佰元整</TotalAmountWithTaxInWords>
+  </Totals>
+  <Remark></Remark>
+  <Signature>
+    <DigestMethod>SHA-256</DigestMethod>
+    <DigestValue>8327f0d945eb2c1255ccc293bf5c441dcbafb4d483408460da63ab54fa54b5f3</DigestValue>
+  </Signature>
+</EInvoice>

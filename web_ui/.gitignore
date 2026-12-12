@@ -1,0 +1,4 @@
+data/audit_ledger.sqlite3*
+data/*.log
+data/verify-*/
+__pycache__/

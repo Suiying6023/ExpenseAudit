@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EInvoice>
+  <Header>
+    <InvoiceNumber>26510100000000000006</InvoiceNumber>
+    <InvoiceType>电子发票（普通发票）</InvoiceType>
+    <IssueDate>2026-06-07</IssueDate>
+    <Issuer>孙涛</Issuer>
+  </Header>
+  <Buyer>
+    <Name>杭州云栖智能科技有限公司</Name>
+    <TaxID>91330106MA2H8XQK3T</TaxID>
+  </Buyer>
+  <Seller>
+    <Name>中国国际航空股份有限公司</Name>
+    <TaxID>915101MA99B87A6F07</TaxID>
+  </Seller>
+  <Items>
+    <Item>
+      <Name>*运输服务*航空旅客运输电子客票</Name>
+      <Spec>经济舱</Spec>
+      <Unit>张</Unit>
+      <Quantity>1</Quantity>
+      <UnitPrice>1082.57</UnitPrice>
+      <Amount>1082.57</Amount>
+      <TaxRate>0.09</TaxRate>
+      <TaxAmount>97.43</TaxAmount>
+    </Item>
+  </Items>
+  <Totals>
+    <AmountWithoutTax>1082.57</AmountWithoutTax>
+    <TaxAmount>97.43</TaxAmount>
+    <TotalAmountWithTax>1180.00</TotalAmountWithTax>
+    <TotalAmountWithTaxInWords>壹仟壹佰捌拾元整</TotalAmountWithTaxInWords>
+  </Totals>
+  <Remark></Remark>
+  <Signature>
+    <DigestMethod>SHA-256</DigestMethod>
+    <DigestValue>012993d9e3b6a7273d61bf2b5ae01e2205b806adc6320678eb682a8eb68f0778</DigestValue>
+  </Signature>
+</EInvoice>

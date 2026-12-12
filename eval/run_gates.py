@@ -1,4 +1,9 @@
-"""Offline gates for caller-provided synthetic claims and independent references."""
+"""发布门禁入口；指标实现在 expense_audit.eval.metrics。
+
+--check-readiness 只检查模块入口，不读数据集或写报告。
+--dataset main/heldout 会读取对应金标并覆盖 eval/reports 中的结果，
+仅在明确授权该数据集且输出目录允许写入时执行。
+"""
 from __future__ import annotations
 
 import argparse
@@ -19,6 +24,7 @@ from expense_audit.ledger import AuditLedger  # noqa: E402
 from expense_audit.policy import load_policy  # noqa: E402
 
 DATA_DIR = ROOT / "data"
+REPORTS_DIR = ROOT / "eval" / "reports"
 
 
 def check_readiness() -> dict[str, Any]:
@@ -47,12 +53,13 @@ def _load_jsonl(path: Path) -> list[dict[str, Any]]:
     ]
 
 
-def run_all_gates(*, claims: Path, reference: Path, xml_reference: Path, data_root: Path, report_dir: Path) -> tuple[bool, dict[str, Any]]:
-    dataset = "supplied"
+def run_all_gates(*, dataset: str = "main") -> tuple[bool, dict[str, Any]]:
+    if dataset not in {"main", "heldout"}:
+        raise ValueError("dataset 必须为 main 或 heldout")
     readiness = check_readiness()
     if not readiness["ready_for_full_gates"]:
         return False, {
-            "error": "核心流水线或评测指标模块尚未就绪，无法执行全量门禁",
+            "error": "核心模块入口未就绪，无法运行全量门禁；请检查 readiness 中未就绪的模块",
             "readiness": readiness,
         }
 
@@ -64,10 +71,10 @@ def run_all_gates(*, claims: Path, reference: Path, xml_reference: Path, data_ro
     policy_book = load_policy()
 
     # ---- G1: 数电票 XML 确定性抽取核验（20 份样本） ----
-    xml_gold = _load_jsonl(xml_reference)
+    xml_gold = _load_jsonl(DATA_DIR / "synthetic" / "einvoice_xml" / "_gold.jsonl")
     xml_preds: list[dict[str, Any]] = []
     for row in xml_gold:
-        doc = parse_einvoice_xml(data_root / "einvoice_xml" / row["file"])
+        doc = parse_einvoice_xml(DATA_DIR / "synthetic" / "einvoice_xml" / row["file"])
         xml_preds.append(
             {
                 "file": row["file"],
@@ -78,8 +85,12 @@ def run_all_gates(*, claims: Path, reference: Path, xml_reference: Path, data_ro
     g1_report = metrics.compute_g1_xml_metrics(xml_gold, xml_preds)
 
     # ---- G2 & G3: 报销单端到端流水线评测 ----
-    claims_raw = _load_jsonl(claims)
-    gold_rows = _load_jsonl(reference)
+    if dataset == "heldout":
+        claims_raw = _load_jsonl(DATA_DIR / "synthetic" / "claims_heldout_20.jsonl")
+        gold_rows = _load_jsonl(DATA_DIR / "synthetic" / "_claims_gold_heldout_20.jsonl")
+    else:
+        claims_raw = _load_jsonl(DATA_DIR / "synthetic" / "claims_eval_120.jsonl")
+        gold_rows = _load_jsonl(DATA_DIR / "synthetic" / "_claims_gold_120.jsonl")
 
     ledger = AuditLedger(":memory:")
     verdicts: list[dict[str, Any]] = []
@@ -89,7 +100,7 @@ def run_all_gates(*, claims: Path, reference: Path, xml_reference: Path, data_ro
             claim,
             ledger=ledger,
             idempotency_key=f"gate-{dataset}-{idx:04d}",
-            data_root=data_root,
+            data_root=DATA_DIR / "synthetic",
             enable_soft_rules=False,
         )
         verdicts.append(v.model_dump(mode="json") if hasattr(v, "model_dump") else dict(v))
@@ -150,10 +161,10 @@ def run_all_gates(*, claims: Path, reference: Path, xml_reference: Path, data_ro
             "缺水单检查已启用；旧开发集仅列发票附件，四态金标未包含全部缺水单情形。",
         ],
     }
-    report_dir.mkdir(parents=True, exist_ok=True)
-    out_file = report_dir / f"gates_{dataset}.json"
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    out_file = REPORTS_DIR / f"gates_{dataset}.json"
     out_file.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
-    (report_dir / f"verdicts_{dataset}.jsonl").write_text(
+    (REPORTS_DIR / f"verdicts_{dataset}.jsonl").write_text(
         "".join(json.dumps(v, ensure_ascii=False) + "\n" for v in verdicts), encoding="utf-8",
     )
     return all_passed, summary
@@ -164,12 +175,8 @@ def main() -> int:
         sys.stdout.reconfigure(encoding="utf-8")
 
     ap = argparse.ArgumentParser(description="运行 expense-audit 三道质量门禁（G1/G2/G3）")
-    ap.add_argument("--claims", type=Path)
-    ap.add_argument("--reference", type=Path)
-    ap.add_argument("--xml-reference", type=Path)
-    ap.add_argument("--data-root", type=Path, default=DATA_DIR / "synthetic")
-    ap.add_argument("--report-dir", type=Path, default=ROOT / "runtime" / "evaluation")
-    ap.add_argument("--check-readiness", action="store_true", help="仅探测 L1–L4 核心模块与指标模块就绪情况")
+    ap.add_argument("--dataset", choices=["main", "heldout"], default="main")
+    ap.add_argument("--check-readiness", action="store_true", help="仅检查 L1–L4 模块入口就绪情况")
     args = ap.parse_args()
 
     if args.check_readiness:
@@ -177,11 +184,7 @@ def main() -> int:
         print(json.dumps(info, ensure_ascii=False, indent=2))
         return 0
 
-    if not all((args.claims, args.reference, args.xml_reference)):
-        ap.error("provide --claims, --reference and --xml-reference; private evaluation data is not bundled")
-    passed, report = run_all_gates(claims=args.claims, reference=args.reference,
-                                   xml_reference=args.xml_reference, data_root=args.data_root,
-                                   report_dir=args.report_dir)
+    passed, report = run_all_gates(dataset=args.dataset)
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0 if passed else 1
 

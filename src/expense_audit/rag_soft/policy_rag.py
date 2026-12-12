@@ -1,9 +1,8 @@
-"""L3 制度 BM25 检索与有界工具调用循环（`max_steps=3` + 程序化终止）。
+"""L3 制度 BM25 检索与有界工具调用循环（默认 max_steps=3）。
 
-L3 架构取舍（有界工具调用而非全量拼接或无界 Agent）：
-1. **对比纯 Workflow 拼接模板**：软规则单据往往同时牵涉多项上下文（例如“海口 12 月出差住宿超标但附说明，且次年 1 月 18 日跨年补报”），模型需要按需查 `ENT-05`、`ENT-01` 以及海口 12 月旺季上限。用有界工具调用让模型自主决定查哪几条，避免把无关的招待/团建条款塞进上下文干扰判断。
-2. **对比开放长循环 Agent**：报销软规则的知识源高度收敛（仅 31 条制度 + 36 城限额表），`max_steps=3` 足够覆盖“检索条款 → 精确读取原文 → 核对限额”三步；达到步数上限强制 `tool_choice="none"` 收敛，若上游熔断或 JSON 解析失败，**程序化降级为 `degraded_to_human=True`（转人工复核）**，绝不死循环，也绝不在异常时静默放行（Fail-Safe，而非 Fail-Open）。
-3. **输出只作为候选（Candidate）**：本模块产出的 `CandidateSoftFinding` **不直接生效**，必须经过 `rag_soft/verifier.py` 做 `policy_clause_id` 与 `policy_quote` 精确子串回查后，才能进入 L4 决策。
+按费用类型硬绑定必要条款，BM25 补充其余上下文；工具调用步数封顶后强制收口。
+上游超时、熔断或返回畸形 JSON 时标记 `degraded_to_human=True` 转人工复核，不在异常时放行。
+输出的 `CandidateSoftFinding` 只是候选结论，须经 `verifier.py` 逐字核验制度原文后才能进入 L4。
 """
 from __future__ import annotations
 
@@ -284,35 +283,40 @@ class SoftRuleAgent:
 
     @staticmethod
     def _parse_findings_json(text: str) -> list[CandidateSoftFinding]:
+        if not isinstance(text, str):
+            raise ValueError("模型输出必须是 JSON 文本")
         cleaned = text.strip()
         if "```" in cleaned:
             m = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", cleaned, re.S)
             if m:
                 cleaned = m.group(1)
-        start = cleaned.find("{")
-        end = cleaned.rfind("}")
-        if start == -1 or end == -1 or end < start:
-            raise ValueError("未找到 JSON 对象边界")
-        obj = json.loads(cleaned[start : end + 1])
+        obj = json.loads(cleaned)
+        if not isinstance(obj, dict):
+            raise ValueError("JSON 顶层必须是对象")
         raw_list = obj.get("findings")
         if not isinstance(raw_list, list):
             raise ValueError("JSON 缺少 findings 列表")
 
         out: list[CandidateSoftFinding] = []
-        for item in raw_list:
+        for index, item in enumerate(raw_list):
+            if not isinstance(item, dict) or any(
+                not isinstance(item.get(key), str)
+                for key in ("rule_id", "severity", "policy_clause_id", "policy_quote", "message")
+            ):
+                raise ValueError(f"findings[{index}] 必须是包含完整字符串字段的对象")
             out.append(
                 CandidateSoftFinding(
-                    rule_id=str(item.get("rule_id", "S0")),
-                    severity=str(item.get("severity", "HUMAN_REVIEW")),
-                    policy_clause_id=str(item.get("policy_clause_id", "")).lstrip("§").strip(),
-                    policy_quote=str(item.get("policy_quote", "")),
-                    message=str(item.get("message", "")),
+                    rule_id=item["rule_id"],
+                    severity=item["severity"],
+                    policy_clause_id=item["policy_clause_id"].lstrip("§").strip(),
+                    policy_quote=item["policy_quote"],
+                    message=item["message"],
                 )
             )
         return out
 
     def evaluate(self, claim_payload: dict[str, Any]) -> SoftAuditResult:
-        """对单张报销单执行有界软规则核查。任何通信/解析越界均安全降级 `degraded_to_human=True`。"""
+        """对单张报销单执行有界软规则核查。通信或解析异常时降级转人工（`degraded_to_human=True`）。"""
         result = SoftAuditResult()
         messages: list[dict[str, Any]] = [
             {"role": "system", "content": SYSTEM_PROMPT},
@@ -374,7 +378,7 @@ class SoftRuleAgent:
 
         except (LLMError, KeyError, ValueError, json.JSONDecodeError) as exc:
             result.degraded_to_human = True
-            result.degrade_reason = f"L3 软规则通道或解析异常，安全降级人工复核: {exc}"
+            result.degrade_reason = f"L3 软规则通道或解析异常，转人工复核: {exc}"
             result.trace.append(
                 SoftStepTrace(step=result.steps_used, action="error_fallback", summary=result.degrade_reason)
             )

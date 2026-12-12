@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EInvoice>
+  <Header>
+    <InvoiceNumber>26310000000000000112</InvoiceNumber>
+    <InvoiceType>电子发票（普通发票）</InvoiceType>
+    <IssueDate>2026-06-24</IssueDate>
+    <Issuer>王欢</Issuer>
+  </Header>
+  <Buyer>
+    <Name>上海云栖智能科技有限公司</Name>
+    <TaxID>91310115MA1H8XQK99</TaxID>
+  </Buyer>
+  <Seller>
+    <Name>上海陆家嘴禧玥酒店有限公司</Name>
+    <TaxID>91310115MA1K9JKL55</TaxID>
+  </Seller>
+  <Items>
+    <Item>
+      <Name>*住宿服务*房费</Name>
+      <Spec>行政单间</Spec>
+      <Unit>天</Unit>
+      <Quantity>2</Quantity>
+      <UnitPrice>518.87</UnitPrice>
+      <Amount>1037.74</Amount>
+      <TaxRate>0.06</TaxRate>
+      <TaxAmount>62.26</TaxAmount>
+    </Item>
+  </Items>
+  <Totals>
+    <AmountWithoutTax>1037.74</AmountWithoutTax>
+    <TaxAmount>62.26</TaxAmount>
+    <TotalAmountWithTax>1100.00</TotalAmountWithTax>
+    <TotalAmountWithTaxInWords>壹仟壹佰元整</TotalAmountWithTaxInWords>
+  </Totals>
+  <Remark></Remark>
+  <Signature>
+    <DigestMethod>SHA-256</DigestMethod>
+    <DigestValue>9fce0bd81e0f791072e3048ef4924171189c4d4cb6256e845e1007884cb69538</DigestValue>
+  </Signature>
+</EInvoice>

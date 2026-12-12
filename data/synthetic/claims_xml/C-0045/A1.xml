@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EInvoice>
+  <Header>
+    <InvoiceNumber>26640100000000000052</InvoiceNumber>
+    <InvoiceType>电子发票（普通发票）</InvoiceType>
+    <IssueDate>2026-08-18</IssueDate>
+    <Issuer>周静</Issuer>
+  </Header>
+  <Buyer>
+    <Name>杭州云栖智能科技有限公司</Name>
+    <TaxID>91330106MA2H8XQK3T</TaxID>
+  </Buyer>
+  <Seller>
+    <Name>银川商务酒店有限公司</Name>
+    <TaxID>916401MA10AD28AA39</TaxID>
+  </Seller>
+  <Items>
+    <Item>
+      <Name>*住宿服务*住宿费</Name>
+      <Spec>标准间</Spec>
+      <Unit>天</Unit>
+      <Quantity>2</Quantity>
+      <UnitPrice>311.32</UnitPrice>
+      <Amount>622.64</Amount>
+      <TaxRate>0.06</TaxRate>
+      <TaxAmount>37.36</TaxAmount>
+    </Item>
+  </Items>
+  <Totals>
+    <AmountWithoutTax>622.64</AmountWithoutTax>
+    <TaxAmount>37.36</TaxAmount>
+    <TotalAmountWithTax>660.00</TotalAmountWithTax>
+    <TotalAmountWithTaxInWords>陆佰陆拾元整</TotalAmountWithTaxInWords>
+  </Totals>
+  <Remark></Remark>
+  <Signature>
+    <DigestMethod>SHA-256</DigestMethod>
+    <DigestValue>189ba7f13e44a53f811bdb19d3b270f7d76b0ae59ef2e8f9e383855213c3d314</DigestValue>
+  </Signature>
+</EInvoice>

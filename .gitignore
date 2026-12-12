@@ -1,27 +1,31 @@
+# 环境
+.env
+.env.local
 .venv/
 __pycache__/
-*.py[cod]
+*.pyc
 .pytest_cache/
 .ruff_cache/
-*.egg-info/
-.env
-.env.*
-config.local.*
+
+# 大文件：票据图片解码产物（可由 raw/ 的 TSV 重新生成）
+data/processed/images/
+data/processed/*.jpg
+data/processed/*.png
+
+# 缓存：VLM/LLM 回放缓存，体积大且可重建
+data/processed/*_cache.jsonl
+
+# 评测报告由脚本生成，不提交（但保留目录）
+eval/reports/*.json
+eval/reports/*.jsonl
+eval/reports/*.md
+!eval/reports/.gitkeep
+
+# 本地临时
 *.log
-*.db
-*.db-*
-*.sqlite*
-runtime/
-*.pem
-*.key
-*.pfx
-*.har
-private/
-local/
-work/
-node_modules/
-demo_ui/data/
-*_gold_*.jsonl
-*.apk
-*.dex
-*.so
+.DS_Store
+
+# 原始大文件：从 HuggingFace wulipc/CC-OCR 重新下载（见 data/README.md）
+data/raw/cc-ocr/*.tsv
+
+*.egg-info/

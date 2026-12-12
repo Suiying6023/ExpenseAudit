@@ -1,0 +1,333 @@
+{
+  "dataset": "main",
+  "evaluated_at": "2026-12-12T01:39:32.965869+00:00",
+  "mode": "offline_deterministic",
+  "llm_calls": 0,
+  "n_claims": 120,
+  "all_passed": true,
+  "G1_extraction": {
+    "n_samples": 20,
+    "exact_matches": 20,
+    "exact_match_rate": 1.0,
+    "passed": true
+  },
+  "G2_hard_rules": {
+    "total_claims": 120,
+    "gold_blocks": 64,
+    "detected_blocks": 64,
+    "hard_block_recall": 1.0,
+    "gold_cleans": 40,
+    "false_blocks": 0,
+    "clean_false_block_rate": 0.0,
+    "status_exact_accuracy": 0.5333,
+    "status_exact_matches": 64,
+    "passed": true
+  },
+  "G3_citation_grounding": {
+    "total_findings": 204,
+    "verified_findings": 204,
+    "hallucination_leaks": 0,
+    "grounding_rate": 1.0,
+    "passed": true
+  },
+  "required_policy_binding": {
+    "matched": 515,
+    "total": 515
+  },
+  "hotel_standard_lookup": {
+    "matched": 120,
+    "total": 120
+  },
+  "hard_rule_id_recall": {
+    "matched": 72,
+    "total": 72
+  },
+  "pending_supplement_claims": 120,
+  "status_mismatches": [
+    {
+      "claim_id": "C-0001",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0003",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0004",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0007",
+      "expected": "WARN",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0008",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0009",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0013",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0014",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0016",
+      "expected": "WARN",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0018",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0019",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0023",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0026",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0027",
+      "expected": "WARN",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0028",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0031",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0033",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0034",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0037",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0039",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0040",
+      "expected": "WARN",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0043",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0044",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0048",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0049",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0052",
+      "expected": "WARN",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0056",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0057",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0058",
+      "expected": "WARN",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0061",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0063",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0066",
+      "expected": "WARN",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0068",
+      "expected": "WARN",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0070",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0071",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0073",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0076",
+      "expected": "WARN",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0077",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0081",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0083",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0085",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0086",
+      "expected": "WARN",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0087",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0089",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0090",
+      "expected": "WARN",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0092",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0095",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0096",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0098",
+      "expected": "WARN",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0103",
+      "expected": "WARN",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0104",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0105",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0108",
+      "expected": "WARN",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0111",
+      "expected": "PASS",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0119",
+      "expected": "WARN",
+      "actual": "HUMAN_REVIEW"
+    },
+    {
+      "claim_id": "C-0120",
+      "expected": "WARN",
+      "actual": "HUMAN_REVIEW"
+    }
+  ],
+  "limitations": [
+    "开发集离线运行；未调用在线 LLM，未测模型软规则一致率、模型引用伪造率、在线耗时或 token。",
+    "引用回查只验证条款号和逐字子串；不评估论据与结论的语义相关性。",
+    "缺水单检查已启用；旧开发集仅列发票附件，四态金标未包含全部缺水单情形。"
+  ]
+}

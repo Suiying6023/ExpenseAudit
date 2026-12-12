@@ -1,4 +1,4 @@
-"""【评测指标桥接入口】导出质量门禁指标计算函数。"""
+"""导出离线门禁指标计算函数。"""
 from __future__ import annotations
 
 from expense_audit.eval.metrics import (

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EInvoice>
+  <Header>
+    <InvoiceNumber>26110000000000000101</InvoiceNumber>
+    <InvoiceType>电子发票（普通发票）</InvoiceType>
+    <IssueDate>2026-04-14</IssueDate>
+    <Issuer>刘敏</Issuer>
+  </Header>
+  <Buyer>
+    <Name>杭州云栖智能科技有限公司</Name>
+    <TaxID>91330106MA2H8XQK3T</TaxID>
+  </Buyer>
+  <Seller>
+    <Name>北京中关村紫金数码大酒店有限公司</Name>
+    <TaxID>91110108MA003ABC11</TaxID>
+  </Seller>
+  <Items>
+    <Item>
+      <Name>*住宿服务*住宿费</Name>
+      <Spec>标准间</Spec>
+      <Unit>天</Unit>
+      <Quantity>2</Quantity>
+      <UnitPrice>452.83</UnitPrice>
+      <Amount>905.66</Amount>
+      <TaxRate>0.06</TaxRate>
+      <TaxAmount>54.34</TaxAmount>
+    </Item>
+  </Items>
+  <Totals>
+    <AmountWithoutTax>905.66</AmountWithoutTax>
+    <TaxAmount>54.34</TaxAmount>
+    <TotalAmountWithTax>960.00</TotalAmountWithTax>
+    <TotalAmountWithTaxInWords>玖佰陆拾元整</TotalAmountWithTaxInWords>
+  </Totals>
+  <Remark>入住日期：2026-04-12至2026-04-14</Remark>
+  <Signature>
+    <DigestMethod>SHA-256</DigestMethod>
+    <DigestValue>576b5b3cfd3063e8b6bb3f4dc1fa63b7d4772d9d2dc683288266f00ca41b3efa</DigestValue>
+  </Signature>
+</EInvoice>

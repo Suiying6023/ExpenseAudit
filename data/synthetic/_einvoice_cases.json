@@ -1,0 +1,211 @@
+{
+  "meta": {
+    "warning": "★ 本文件是 G1/R1 的金标（含全部注入缺陷）。写 hard_rules.py 之前不要读它。",
+    "purpose": "生成 20 份数电票 XML 样本的输入规格。脚本 scripts/gen_einvoice_xml.py 读取本文件。",
+    "buyer_company": {"name": "杭州云栖智能科技有限公司", "tax_id": "91330106MA2H8XQK3T"},
+    "numbering": "20 位 = 开票年度后两位(2) + 行政区划(4) + 开具渠道(1) + 顺序码(13)",
+    "defect_kinds": [
+      "NORMAL", "TAX_SUM_MISMATCH", "ITEMS_SUM_MISMATCH", "DUPLICATE_NUMBER",
+      "CROSS_YEAR", "BUYER_TAXID_WRONG", "BUYER_NAME_WRONG", "FORBIDDEN_ITEM",
+      "NUMBER_YEAR_MISMATCH", "RED_INVOICE", "AMOUNT_IN_WORDS_MISMATCH"
+    ]
+  },
+  "cases": [
+    {
+      "file": "01_normal_hotel_hangzhou.xml", "defect": "NORMAL",
+      "invoice_number": "26330100000000000001", "issue_date": "2026-09-08",
+      "invoice_type": "电子发票（普通发票）", "issuer": "王芳",
+      "seller": {"name": "杭州西溪宾馆有限公司", "tax_id": "91330106MA27LK8N4B"},
+      "items": [{"name": "*住宿服务*住宿费", "spec": "标准间", "unit": "天", "quantity": "2", "unit_price": "400.00", "amount": "800.00", "tax_rate": "0.06", "tax_amount": "48.00"}],
+      "totals": {"amount_without_tax": "800.00", "tax_amount": "48.00", "total": "848.00"},
+      "remark": ""
+    },
+    {
+      "file": "02_normal_hotel_shanghai.xml", "defect": "NORMAL",
+      "invoice_number": "26310100000000000002", "issue_date": "2026-09-15",
+      "invoice_type": "电子发票（普通发票）", "issuer": "陈立",
+      "seller": {"name": "上海锦江国际饭店有限公司", "tax_id": "91310101MA1FL2QW7C"},
+      "items": [{"name": "*住宿服务*住宿费", "spec": "大床房", "unit": "天", "quantity": "3", "unit_price": "550.00", "amount": "1650.00", "tax_rate": "0.06", "tax_amount": "99.00"}],
+      "totals": {"amount_without_tax": "1650.00", "tax_amount": "99.00", "total": "1749.00"},
+      "remark": ""
+    },
+    {
+      "file": "03_normal_hotel_shenzhen.xml", "defect": "NORMAL",
+      "invoice_number": "26440300000000000003", "issue_date": "2026-09-22",
+      "invoice_type": "电子发票（普通发票）", "issuer": "李强",
+      "seller": {"name": "深圳市南山商务酒店有限公司", "tax_id": "91440300MA5FT8XY2D"},
+      "items": [{"name": "*住宿服务*住宿费", "spec": "标准间", "unit": "天", "quantity": "1", "unit_price": "450.00", "amount": "450.00", "tax_rate": "0.06", "tax_amount": "27.00"}],
+      "totals": {"amount_without_tax": "450.00", "tax_amount": "27.00", "total": "477.00"},
+      "remark": ""
+    },
+    {
+      "file": "04_normal_hotel_beijing.xml", "defect": "NORMAL",
+      "invoice_number": "26110100000000000004", "issue_date": "2026-10-09",
+      "invoice_type": "电子发票（普通发票）", "issuer": "赵敏",
+      "seller": {"name": "北京中关村科技酒店有限公司", "tax_id": "91110108MA01T9KL5P"},
+      "items": [{"name": "*住宿服务*住宿费", "spec": "标准间", "unit": "天", "quantity": "2", "unit_price": "650.00", "amount": "1300.00", "tax_rate": "0.06", "tax_amount": "78.00"}],
+      "totals": {"amount_without_tax": "1300.00", "tax_amount": "78.00", "total": "1378.00"},
+      "remark": ""
+    },
+    {
+      "file": "05_normal_hotel_dalian_peak.xml", "defect": "NORMAL",
+      "invoice_number": "26210200000000000005", "issue_date": "2026-07-18",
+      "invoice_type": "电子发票（普通发票）", "issuer": "孙涛",
+      "seller": {"name": "大连星海假日酒店有限公司", "tax_id": "91210200MA0Y6RTC8N"},
+      "items": [{"name": "*住宿服务*住宿费", "spec": "海景房", "unit": "天", "quantity": "3", "unit_price": "590.00", "amount": "1770.00", "tax_rate": "0.06", "tax_amount": "106.20"}],
+      "totals": {"amount_without_tax": "1770.00", "tax_amount": "106.20", "total": "1876.20"},
+      "remark": "旺季"
+    },
+    {
+      "file": "06_normal_meal_hangzhou.xml", "defect": "NORMAL",
+      "invoice_number": "26330100000000000006", "issue_date": "2026-09-09",
+      "invoice_type": "电子发票（普通发票）", "issuer": "周晓",
+      "seller": {"name": "杭州楼外楼餐饮管理有限公司", "tax_id": "91330102MA2CD4FG9H"},
+      "items": [{"name": "*餐饮服务*餐费", "spec": "", "unit": "次", "quantity": "1", "unit_price": "268.00", "amount": "268.00", "tax_rate": "0.06", "tax_amount": "16.08"}],
+      "totals": {"amount_without_tax": "268.00", "tax_amount": "16.08", "total": "284.08"},
+      "remark": ""
+    },
+    {
+      "file": "07_normal_train_hangzhou_shanghai.xml", "defect": "NORMAL",
+      "invoice_number": "26330100000000000007", "issue_date": "2026-09-14",
+      "invoice_type": "电子发票（铁路电子客票）", "issuer": "中国铁路上海局集团有限公司",
+      "seller": {"name": "中国铁路上海局集团有限公司", "tax_id": "91310000100001234X"},
+      "items": [{"name": "*运输服务*铁路旅客运输", "spec": "杭州东-上海虹桥 二等座", "unit": "张", "quantity": "1", "unit_price": "73.00", "amount": "73.00", "tax_rate": "0.09", "tax_amount": "6.57"}],
+      "totals": {"amount_without_tax": "73.00", "tax_amount": "6.57", "total": "79.57"},
+      "remark": "乘车日期2026-09-14"
+    },
+    {
+      "file": "08_normal_flight_hangzhou_beijing.xml", "defect": "NORMAL",
+      "invoice_number": "26330100000000000008", "issue_date": "2026-10-08",
+      "invoice_type": "电子发票（航空运输电子客票行程单）", "issuer": "中国国际航空股份有限公司",
+      "seller": {"name": "中国国际航空股份有限公司", "tax_id": "91110000100001562Y"},
+      "items": [{"name": "*运输服务*航空旅客运输", "spec": "杭州萧山-北京首都 经济舱", "unit": "张", "quantity": "1", "unit_price": "1250.00", "amount": "1250.00", "tax_rate": "0.09", "tax_amount": "112.50"}],
+      "totals": {"amount_without_tax": "1250.00", "tax_amount": "112.50", "total": "1362.50"},
+      "remark": "含机场建设费50元、燃油附加费120元"
+    },
+    {
+      "file": "09_normal_hotel_haikou_peak.xml", "defect": "NORMAL",
+      "invoice_number": "26460100000000000009", "issue_date": "2026-11-12",
+      "invoice_type": "电子发票（普通发票）", "issuer": "吴静",
+      "seller": {"name": "海口观澜湖度假酒店有限公司", "tax_id": "91460100MA5RC7TY3K"},
+      "items": [{"name": "*住宿服务*住宿费", "spec": "标准间", "unit": "天", "quantity": "2", "unit_price": "650.00", "amount": "1300.00", "tax_rate": "0.06", "tax_amount": "78.00"}],
+      "totals": {"amount_without_tax": "1300.00", "tax_amount": "78.00", "total": "1378.00"},
+      "remark": "旺季（11月）"
+    },
+    {
+      "file": "10_normal_hotel_lhasa_peak.xml", "defect": "NORMAL",
+      "invoice_number": "26540100000000000010", "issue_date": "2026-08-05",
+      "invoice_type": "电子发票（普通发票）", "issuer": "郑海",
+      "seller": {"name": "拉萨圣地天堂洲际大饭店有限公司", "tax_id": "91540100MA6T2WQE7R"},
+      "items": [{"name": "*住宿服务*住宿费", "spec": "标准间", "unit": "天", "quantity": "2", "unit_price": "750.00", "amount": "1500.00", "tax_rate": "0.06", "tax_amount": "90.00"}],
+      "totals": {"amount_without_tax": "1500.00", "tax_amount": "90.00", "total": "1590.00"},
+      "remark": "旺季（8月）"
+    },
+    {
+      "file": "11_defect_tax_sum_mismatch.xml", "defect": "TAX_SUM_MISMATCH",
+      "invoice_number": "26330100000000000011", "issue_date": "2026-09-11",
+      "invoice_type": "电子发票（普通发票）", "issuer": "王芳",
+      "seller": {"name": "杭州西湖国宾馆有限公司", "tax_id": "91330101MA2AB3CD6E"},
+      "items": [{"name": "*住宿服务*住宿费", "spec": "标准间", "unit": "天", "quantity": "2", "unit_price": "400.00", "amount": "800.00", "tax_rate": "0.06", "tax_amount": "48.00"}],
+      "totals": {"amount_without_tax": "800.00", "tax_amount": "48.00", "total": "850.00"},
+      "remark": "",
+      "note": "800 + 48 = 848，但价税合计写成 850，差 2 元"
+    },
+    {
+      "file": "12_defect_items_sum_mismatch.xml", "defect": "ITEMS_SUM_MISMATCH",
+      "invoice_number": "26330100000000000012", "issue_date": "2026-09-16",
+      "invoice_type": "电子发票（普通发票）", "issuer": "李娜",
+      "seller": {"name": "杭州之江饭店有限公司", "tax_id": "91330106MA2CF8GH1J"},
+      "items": [
+        {"name": "*住宿服务*住宿费", "spec": "标准间", "unit": "天", "quantity": "1", "unit_price": "400.00", "amount": "400.00", "tax_rate": "0.06", "tax_amount": "24.00"},
+        {"name": "*餐饮服务*餐费", "spec": "早餐", "unit": "次", "quantity": "1", "unit_price": "450.00", "amount": "450.00", "tax_rate": "0.06", "tax_amount": "27.00"}
+      ],
+      "totals": {"amount_without_tax": "800.00", "tax_amount": "48.00", "total": "848.00"},
+      "remark": "",
+      "note": "明细 400+450=850，但不含税金额写 800"
+    },
+    {
+      "file": "13_defect_duplicate_number.xml", "defect": "DUPLICATE_NUMBER",
+      "invoice_number": "26330100000000000001", "issue_date": "2026-09-08",
+      "invoice_type": "电子发票（普通发票）", "issuer": "王芳",
+      "seller": {"name": "杭州西溪宾馆有限公司", "tax_id": "91330106MA27LK8N4B"},
+      "items": [{"name": "*住宿服务*住宿费", "spec": "标准间", "unit": "天", "quantity": "2", "unit_price": "400.00", "amount": "800.00", "tax_rate": "0.06", "tax_amount": "48.00"}],
+      "totals": {"amount_without_tax": "800.00", "tax_amount": "48.00", "total": "848.00"},
+      "remark": "",
+      "note": "与 01 同号，用于验证查重"
+    },
+    {
+      "file": "14_defect_cross_year.xml", "defect": "CROSS_YEAR",
+      "invoice_number": "25330100000000000014", "issue_date": "2025-12-28",
+      "invoice_type": "电子发票（普通发票）", "issuer": "刘洋",
+      "seller": {"name": "杭州黄龙饭店有限公司", "tax_id": "91330106MA2D5KLM4N"},
+      "items": [{"name": "*住宿服务*住宿费", "spec": "标准间", "unit": "天", "quantity": "1", "unit_price": "400.00", "amount": "400.00", "tax_rate": "0.06", "tax_amount": "24.00"}],
+      "totals": {"amount_without_tax": "400.00", "tax_amount": "24.00", "total": "424.00"},
+      "remark": "",
+      "note": "开票日期在 2025 年，跨自然年"
+    },
+    {
+      "file": "15_defect_buyer_taxid_wrong.xml", "defect": "BUYER_TAXID_WRONG",
+      "invoice_number": "26330100000000000015", "issue_date": "2026-09-19",
+      "invoice_type": "电子发票（普通发票）", "issuer": "陈静",
+      "buyer": {"name": "杭州云栖智能科技有限公司", "tax_id": "91330100MA2TETX11W"},
+      "seller": {"name": "杭州钱江新城万怡酒店有限公司", "tax_id": "91330104MA2G7HJK9P"},
+      "items": [{"name": "*住宿服务*住宿费", "spec": "标准间", "unit": "天", "quantity": "1", "unit_price": "450.00", "amount": "450.00", "tax_rate": "0.06", "tax_amount": "27.00"}],
+      "totals": {"amount_without_tax": "450.00", "tax_amount": "27.00", "total": "477.00"},
+      "remark": "",
+      "note": "抬头名称对，税号是别家的"
+    },
+    {
+      "file": "16_defect_buyer_name_wrong.xml", "defect": "BUYER_NAME_WRONG",
+      "invoice_number": "26330100000000000016", "issue_date": "2026-09-20",
+      "invoice_type": "电子发票（普通发票）", "issuer": "陈静",
+      "buyer": {"name": "张三", "tax_id": "91330106MA2H8XQK3T"},
+      "seller": {"name": "杭州西湖天地酒店有限公司", "tax_id": "91330102MA2J6QWE1S"},
+      "items": [{"name": "*住宿服务*住宿费", "spec": "标准间", "unit": "天", "quantity": "1", "unit_price": "400.00", "amount": "400.00", "tax_rate": "0.06", "tax_amount": "24.00"}],
+      "totals": {"amount_without_tax": "400.00", "tax_amount": "24.00", "total": "424.00"},
+      "remark": "",
+      "note": "抬头写成个人名，税号是对的"
+    },
+    {
+      "file": "17_defect_forbidden_item.xml", "defect": "FORBIDDEN_ITEM",
+      "invoice_number": "26330100000000000017", "issue_date": "2026-09-09",
+      "invoice_type": "电子发票（普通发票）", "issuer": "周晓",
+      "seller": {"name": "杭州某某商贸有限公司", "tax_id": "91330105MA2K9PLM3Q"},
+      "items": [{"name": "*酒*白酒", "spec": "500ml", "unit": "瓶", "quantity": "2", "unit_price": "340.00", "amount": "680.00", "tax_rate": "0.13", "tax_amount": "88.40"}],
+      "totals": {"amount_without_tax": "680.00", "tax_amount": "88.40", "total": "768.40"},
+      "remark": "",
+      "note": "项目名称含「白酒」，命中 ENT-03 禁报词"
+    },
+    {
+      "file": "18_defect_number_year_mismatch.xml", "defect": "NUMBER_YEAR_MISMATCH",
+      "invoice_number": "25330100000000000018", "issue_date": "2026-09-25",
+      "invoice_type": "电子发票（普通发票）", "issuer": "王芳",
+      "seller": {"name": "杭州滨江智选假日酒店有限公司", "tax_id": "91330108MA2L4RTY6W"},
+      "items": [{"name": "*住宿服务*住宿费", "spec": "标准间", "unit": "天", "quantity": "1", "unit_price": "400.00", "amount": "400.00", "tax_rate": "0.06", "tax_amount": "24.00"}],
+      "totals": {"amount_without_tax": "400.00", "tax_amount": "24.00", "total": "424.00"},
+      "remark": "",
+      "note": "票号前两位 25（2025 年），开票日期却是 2026 年"
+    },
+    {
+      "file": "19_defect_red_invoice.xml", "defect": "RED_INVOICE",
+      "invoice_number": "26330100000000000019", "issue_date": "2026-09-28",
+      "invoice_type": "电子发票（普通发票·红字）", "issuer": "王芳",
+      "seller": {"name": "杭州西溪宾馆有限公司", "tax_id": "91330106MA27LK8N4B"},
+      "items": [{"name": "*住宿服务*住宿费", "spec": "标准间", "unit": "天", "quantity": "-1", "unit_price": "400.00", "amount": "-400.00", "tax_rate": "0.06", "tax_amount": "-24.00"}],
+      "totals": {"amount_without_tax": "-400.00", "tax_amount": "-24.00", "total": "-424.00"},
+      "remark": "红冲原发票 26330100000000000001",
+      "note": "负数金额，需单独处理而不是当成算术错误"
+    },
+    {
+      "file": "20_defect_amount_in_words_mismatch.xml", "defect": "AMOUNT_IN_WORDS_MISMATCH",
+      "invoice_number": "26330100000000000020", "issue_date": "2026-09-30",
+      "invoice_type": "电子发票（普通发票）", "issuer": "王芳",
+      "seller": {"name": "杭州西溪宾馆有限公司", "tax_id": "91330106MA27LK8N4B"},
+      "items": [{"name": "*住宿服务*住宿费", "spec": "标准间", "unit": "天", "quantity": "2", "unit_price": "400.00", "amount": "800.00", "tax_rate": "0.06", "tax_amount": "48.00"}],
+      "totals": {"amount_without_tax": "800.00", "tax_amount": "48.00", "total": "848.00",
+                 "total_in_words_override": "捌佰肆拾元整"},
+      "remark": "",
+      "note": "小写 848，大写写「捌佰肆拾元整」（840）"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>差旅报销预审</title>
+  <link rel="stylesheet" href="./static/upgrade.css">
+  <script src="./static/upgrade.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>差旅报销预审</h1>
+    <nav aria-label="主导航">
+      <button type="button" class="nav-tab active" data-page="workbench" aria-current="page">预审工作台</button>
+      <button type="button" class="nav-tab" data-page="monitor">制度与运行监控</button>
+    </nav>
+    <button type="button" id="theme" class="text-button" aria-label="切换深色主题">深色</button>
+    <div class="top-actions">
+      <a class="top-link" href="/#/portal">← 项目入口</a>
+      <a class="top-link" href="/">职航</a>
+      <label class="engine-label" for="engine">推理引擎</label>
+      <select id="engine" aria-label="推理引擎" disabled><option value="offline">正在读取模型状态…</option><option value="local">本地模型</option><option value="cloud">云端模型</option></select>
+      <span class="service" id="service"><span class="service-dot"></span><span id="service-text">连接中</span></span>
+    </div>
+  </header>
+  <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+  <main id="workbench" class="workspace">
+    <aside class="left-column" aria-label="待审单据与修改">
+      <section class="panel queue-panel">
+        <div class="panel-heading"><h2>待审单据</h2><span id="queue-count" class="muted">6 张</span></div>
+        <div class="queue-actions"><button type="button" id="ingest-claim" class="primary full">发起所选单据预审</button></div>
+        <div id="claim-list" class="claim-list"><p class="placeholder">正在读取单据…</p></div>
+      </section>
+      <details class="panel edit-panel" id="edit-panel">
+        <summary>修改单据并重审</summary>
+        <form id="claim-form">
+          <p class="muted small" id="edit-caption">选择单据后修改</p>
+          <div class="form-pair">
+            <label>明细金额（元）<input name="amount" inputmode="decimal" pattern="(0|[1-9][0-9]{0,7})(\.[0-9]{1,2})?" required></label>
+            <label>申报总额（元）<input name="claimed_total" inputmode="decimal" pattern="(0|[1-9][0-9]{0,7})(\.[0-9]{1,2})?" required></label>
+          </div>
+          <div class="form-pair">
+            <label>行程天数<input name="days" type="number" min="1" max="31" step="1" required></label>
+            <label>提交日期<input name="submitted_at" type="date" required></label>
+          </div>
+          <label>公司抬头<input name="company_name" maxlength="500" required></label>
+          <label>税号<input name="tax_id" class="numeric" maxlength="500" required></label>
+          <label>出差事由<textarea name="purpose" rows="4" maxlength="1000"></textarea></label>
+          <button type="submit" id="save-claim" class="primary full" disabled>保存并重新预审</button>
+        </form>
+      </details>
+    </aside>
+    <section class="center-column panel" id="claim-detail" aria-label="单据预审详情" aria-busy="false">
+      <div class="conclusion">
+        <div class="conclusion-title"><div><p id="claim-number" class="muted numeric small">待选择单据</p><h2 id="result-title">选择一张单据开始预审</h2><p id="employee-meta" class="muted small">接入新单自动预审，已审单据直接查看结果。</p></div><div class="conclusion-actions"><div id="result-status"><span class="badge neutral">待预审</span></div><button type="button" id="rerun-claim" class="text-button" hidden>重新预审</button></div></div>
+        <div class="claim-facts" id="claim-facts"><div><span>申报总额</span><strong>—</strong></div><div><span>行程起止</span><strong>—</strong></div><div><span>材料版本</span><strong>—</strong></div><div><span>预审耗时</span><strong>—</strong></div></div>
+        <div id="loading-state" class="loading-state" role="status" aria-live="polite" hidden><div class="scan-progress" aria-hidden="true"></div><span class="live-pulse" aria-hidden="true"></span><span id="loading-text">正在读取</span><span id="loading-time" class="numeric">0 秒</span></div>
+        <div id="job-progress" class="job-progress" role="status" aria-live="polite" hidden></div>
+      </div>
+      <div class="detail-tabs" role="tablist" aria-label="预审详情">
+        <button type="button" id="tab-materials" role="tab" aria-selected="true" aria-controls="detail-content" data-tab="materials" class="active">票据与附件</button>
+        <button type="button" id="tab-rules" role="tab" aria-selected="false" aria-controls="detail-content" data-tab="rules">规则校验 (9项)</button>
+        <button type="button" id="tab-policy" role="tab" aria-selected="false" aria-controls="detail-content" data-tab="policy">条款复核</button>
+        <button type="button" id="tab-records" role="tab" aria-selected="false" aria-controls="detail-content" data-tab="records">审批记录</button>
+      </div>
+      <div id="detail-content" class="detail-content" role="tabpanel" aria-labelledby="tab-materials"><div class="empty-state"><h3>暂无预审结果</h3><p>发票字段、规则依据与审批记录将在此展示。</p></div></div>
+    </section>
+    <aside class="right-column" aria-label="财务复核与历史记录">
+      <section class="panel review-panel">
+        <div class="panel-heading"><h2>财务复核</h2></div>
+        <div class="panel-body">
+          <div id="version-notice" class="notice" hidden></div>
+          <p id="review-context" class="muted small">选择单据并完成预审后，可填写书面意见。</p>
+          <form id="review-form">
+            <label>复核人<input id="reviewer" value="财务初审-李敏" maxlength="500" required></label>
+            <label>书面意见<textarea id="review-comment" rows="5" maxlength="500" placeholder="填写审核依据与处理意见" required></textarea></label>
+            <div class="form-pair"><button type="submit" id="approve" value="APPROVED" class="primary" disabled>通过</button><button type="submit" id="reject" value="REJECTED" class="danger" disabled>驳回</button></div>
+          </form>
+          <button type="button" id="supplement" class="full supplement" hidden>补充酒店水单并续审</button>
+        </div>
+      </section>
+      <section class="panel history-panel">
+        <div class="panel-heading"><h2>历史审核记录</h2><button type="button" id="refresh-history" class="text-button">刷新</button></div>
+        <div id="history"><p class="placeholder">正在读取记录…</p></div>
+      </section>
+    </aside>
+  </main>
+  <section id="monitor" class="monitor-page" aria-label="制度与运行监控" hidden>
+    <section class="panel retrieval-panel">
+      <div class="panel-heading"><h2>制度原文检索</h2></div>
+      <div class="panel-body"><form id="search-form" class="search-form"><label class="visually-hidden" for="query">制度关键词</label><input id="query" maxlength="300" placeholder="输入关键词，如：伙食补助、跨年报销、酒店水单" required><button type="submit" class="primary">检索</button></form><div id="search-hits"><p class="muted small">输入关键词，查看制度库条款原文。</p></div></div>
+    </section>
+    <section class="panel runtime-panel">
+      <div class="panel-heading"><h2>模型调用与运行状态</h2><button type="button" id="probe-model" class="text-button">检查模型服务</button></div>
+      <div class="panel-body"><div id="model-status" class="notice">正在读取模型配置。</div><h3>最近一次模型调用</h3><div id="last-model"><p class="muted small">暂无模型调用记录。</p></div></div>
+    </section>
+    <section class="panel reports-panel">
+      <div class="panel-heading"><h2>离线门禁与历史对比</h2><button type="button" id="refresh-reports" class="text-button">刷新报告</button></div>
+      <div class="panel-body" id="reports-content"><p class="muted">正在读取报告…</p></div>
+    </section>
+    <section class="panel maintenance-panel">
+      <div class="panel-heading"><h2>系统校验与维护</h2></div>
+      <div class="panel-body">
+        <div class="maintenance-row"><div><h3>伪造引用拦截校验</h3><p class="muted small">检查制度原文不匹配时是否转人工复核。</p></div><button type="button" id="fake-quote">执行校验</button></div>
+        <div class="maintenance-row"><div><h3>幂等与并发锁校验</h3><p class="muted small">检查历史结果复用、票据重复登记与并发冲突处理。</p></div><button type="button" id="idempotency">执行校验</button></div>
+        <details class="reset-section"><summary>重置台账</summary><p class="muted small">清除全部预审、补件与人工复核记录。此操作无法撤销。</p><button type="button" id="reset-ledger" class="danger">确认清空审核记录</button></details>
+        <div id="maintenance-result" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+  </section>
+</body>
+</html>

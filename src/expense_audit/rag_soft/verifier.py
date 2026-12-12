@@ -1,4 +1,11 @@
-"""Validate clause identifiers, quoted substrings and allowed soft-finding severity. This does not validate semantic relevance."""
+"""L3 软规则引用核验与安全降级。
+
+用确定性代码复核模型给出的软规则候选结论：
+1. 调用 `PolicyBook.quote_ok(clause_id, quote)` 在制度原文中做忽略空白的逐字子串比对；
+2. 限制软规则权限：只允许输出 `WARN` 或 `HUMAN_REVIEW`，禁止越权输出 `BLOCK`；
+3. 任一项不通过（编造条款号、改写原句、空引用或越权）时，不静默丢弃，统一替换为锚定
+   `§531-25` 的 `HUMAN_REVIEW` 记录转人工复核。
+"""
 from __future__ import annotations
 
 from ..policy import PolicyBook, load_policy
@@ -13,15 +20,7 @@ def verify_soft_candidates(
     candidates: list[CandidateSoftFinding],
     policy_book: PolicyBook | None = None,
 ) -> list[RuleFinding]:
-    """核验 L3 软规则候选结论：精确子串回查与安全降级。
-
-    参数：
-        candidates: L3 模型或智能体输出的待验真软规则列表
-        policy_book: 制度知识库（默认加载本地差旅制度）
-
-    返回：
-        list[RuleFinding]: 经过验真转正或安全降级转人工的正式审计检出项列表
-    """
+    """核验 L3 软规则候选结论，未通过原文回查或越权的统一降级转人工。"""
     book = policy_book or load_policy()
     verified_findings: list[RuleFinding] = []
 
@@ -29,14 +28,10 @@ def verify_soft_candidates(
         cid = cand.policy_clause_id.lstrip("§").strip()
         quote = cand.policy_quote.strip() if cand.policy_quote else ""
 
-        # 双重条件判断：
-        # 1. 严重程度必须合法且在软规则权限内（只能是 WARN 或 HUMAN_REVIEW，不得越权 BLOCK）；
-        # 2. 制度引用必须是指定条款正文的精确子串（通过 book.quote_ok 逐字核验）。
         is_severity_valid = cand.severity in ("WARN", "HUMAN_REVIEW")
         is_quote_valid = book.quote_ok(cid, quote)
 
         if is_severity_valid and is_quote_valid:
-            # 验真通过：原汁原味转正为正式 L3_SOFT 审计结论
             verified_findings.append(
                 RuleFinding(
                     rule_id=cand.rule_id,
@@ -48,8 +43,6 @@ def verify_soft_candidates(
                 )
             )
         else:
-            # 验真失败（条款号不存在、大模型胡编乱造、擅自改写原文、或越权发 BLOCK）：
-            # 绝不能静默放行！必须生成一条转人工复核结论，锚定合法条款 §531-25
             verified_findings.append(
                 RuleFinding(
                     rule_id="G3_QUOTE_REJECTED",

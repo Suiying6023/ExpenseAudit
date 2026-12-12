@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EInvoice>
+  <Header>
+    <InvoiceNumber>26340100000000000016</InvoiceNumber>
+    <InvoiceType>电子发票（普通发票）</InvoiceType>
+    <IssueDate>2026-06-21</IssueDate>
+    <Issuer>周静</Issuer>
+  </Header>
+  <Buyer>
+    <Name>杭州云栖智能科技有限公司</Name>
+    <TaxID>91330106MA2H8XQK3T</TaxID>
+  </Buyer>
+  <Seller>
+    <Name>合肥蜀山餐饮管理有限公司</Name>
+    <TaxID>913401MAB611E28261</TaxID>
+  </Seller>
+  <Items>
+    <Item>
+      <Name>*餐饮服务*白酒(500ml)</Name>
+      <Spec></Spec>
+      <Unit>项</Unit>
+      <Quantity>1</Quantity>
+      <UnitPrice>283.02</UnitPrice>
+      <Amount>283.02</Amount>
+      <TaxRate>0.06</TaxRate>
+      <TaxAmount>16.98</TaxAmount>
+    </Item>
+  </Items>
+  <Totals>
+    <AmountWithoutTax>283.02</AmountWithoutTax>
+    <TaxAmount>16.98</TaxAmount>
+    <TotalAmountWithTax>300.00</TotalAmountWithTax>
+    <TotalAmountWithTaxInWords>叁佰元整</TotalAmountWithTaxInWords>
+  </Totals>
+  <Remark></Remark>
+  <Signature>
+    <DigestMethod>SHA-256</DigestMethod>
+    <DigestValue>bb079e2d9f9901154f9f587854be783c644389d49b3cd150d9addeeb4beac3ca</DigestValue>
+  </Signature>
+</EInvoice>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EInvoice>
+  <Header>
+    <InvoiceNumber>26310000000000000121</InvoiceNumber>
+    <InvoiceType>电子发票（普通发票）</InvoiceType>
+    <IssueDate>2026-06-16</IssueDate>
+    <Issuer>中国铁路客户服务中心</Issuer>
+  </Header>
+  <Buyer>
+    <Name>杭州云栖智能科技有限公司</Name>
+    <TaxID>91330106MA2H8XQK3T</TaxID>
+  </Buyer>
+  <Seller>
+    <Name>中国铁路上海局集团有限公司上海虹桥站</Name>
+    <TaxID>91310112MA1GB65431</TaxID>
+  </Seller>
+  <Items>
+    <Item>
+      <Name>*旅客运输服务*铁路客运车票</Name>
+      <Spec>二等座</Spec>
+      <Unit>张</Unit>
+      <Quantity>2</Quantity>
+      <UnitPrice>66.97</UnitPrice>
+      <Amount>133.94</Amount>
+      <TaxRate>0.09</TaxRate>
+      <TaxAmount>12.06</TaxAmount>
+    </Item>
+  </Items>
+  <Totals>
+    <AmountWithoutTax>133.94</AmountWithoutTax>
+    <TaxAmount>12.06</TaxAmount>
+    <TotalAmountWithTax>146.00</TotalAmountWithTax>
+    <TotalAmountWithTaxInWords>壹佰肆拾陆元整</TotalAmountWithTaxInWords>
+  </Totals>
+  <Remark></Remark>
+  <Signature>
+    <DigestMethod>SHA-256</DigestMethod>
+    <DigestValue>040aa9cfee0552910eb951398114a5cffd641d9bc98c8a895b86b6f822ebf7b0</DigestValue>
+  </Signature>
+</EInvoice>

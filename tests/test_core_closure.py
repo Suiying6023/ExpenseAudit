@@ -29,8 +29,8 @@ from tests.test_stage2_hard_rules import _make_clean_bundle
 
 def hotel_payload():
     claim, _ = _make_clean_bundle(schemas)
+    claim.claim_id = "supplement-claim"
     claim.employee.level = schemas.EmployeeLevel.director
-    claim.claim_id = "supplement-demo"
     claim.trip.destination_city = "杭州"
     claim.trip.start_date = date(2026, 9, 7)
     claim.trip.end_date = date(2026, 9, 9)
@@ -51,6 +51,21 @@ def supplement(version=2, file=None):
         "att_id": "F1", "kind": "hotel_folio", "line_id": "L1",
         "file": str(file or ROOT / "tests" / "fixtures" / "hotel_folio.txt"),
     }]}
+
+
+def test_complete_clean_claim_auto_passes_with_soft_rules_disabled():
+    payload = hotel_payload()
+    payload["claim_id"] = "clean-complete"
+    payload["attachments"].extend(supplement()["attachments"])
+    claim = schemas.ExpenseClaim.model_validate(payload)
+
+    verdict = audit_claim(claim, enable_soft_rules=False)
+
+    assert verdict.status == schemas.AuditStatus.PASS
+    assert verdict.findings == []
+    assert verdict.pending_materials == []
+    assert verdict.workflow_status == "REVIEWED"
+    assert verdict.soft_rules_status == "disabled"
 
 
 @pytest.mark.parametrize("start,end,amount,days,blocked", [
@@ -129,12 +144,12 @@ def test_r2_general_total_uses_general_review_clause():
 
 def test_optional_factory_offline_and_missing_credentials(monkeypatch):
     monkeypatch.setenv("EXPENSE_AUDIT_ALLOW_LIVE_LLM", "0")
+    monkeypatch.setattr(llm_client, "read_wincred_utf8", lambda: pytest.fail("离线不应读取凭据"))
     assert llm_client.create_optional_llm_client() is None
     monkeypatch.setenv("EXPENSE_AUDIT_ALLOW_LIVE_LLM", "1")
-    monkeypatch.setenv("EXPENSE_AUDIT_BASE_URL", "https://example.invalid/v1")
-    monkeypatch.setenv("EXPENSE_AUDIT_MODEL", "test-model")
     monkeypatch.delenv("EXPENSE_AUDIT_API_KEY", raising=False)
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.setattr(llm_client, "read_wincred_utf8", lambda: None)
     assert llm_client.create_optional_llm_client() is None
 
 
@@ -171,11 +186,11 @@ def test_supplement_reaudit_replay_history_and_restart(tmp_path):
     first = client.post("/claims/audit", json=hotel_payload(), headers={"Idempotency-Key": "initial"}).json()
     assert first["verdict"]["workflow_status"] == "PENDING_SUPPLEMENT"
     assert first["verdict"]["status"] == "HUMAN_REVIEW"
-    review = client.post("/claims/supplement-demo/human-review", json={
+    review = client.post("/claims/supplement-claim/human-review", json={
         "reviewer": "finance", "decision": "APPROVED", "comment": "已核实第一版材料",
     })
     assert review.json()["human_resolution"] == "APPROVED"
-    path = "/claims/supplement-demo/supplement"
+    path = "/claims/supplement-claim/supplement"
     second = client.post(path, json=supplement())
     assert second.status_code == 200
     reviewed = second.json()["verdict"]
@@ -186,7 +201,7 @@ def test_supplement_reaudit_replay_history_and_restart(tmp_path):
     assert replay.headers["X-Trace-Id"] == second.headers["X-Trace-Id"]
     assert len(calls) == 2
     assert app.state.ledger._conn.execute("SELECT COUNT(*) FROM seen_invoices").fetchone()[0] == 1
-    record = client.get("/claims/supplement-demo").json()
+    record = client.get("/claims/supplement-claim").json()
     assert record["human_resolution"] is None
     assert record["human_reviews"][0]["material_version"] == 1
     history = record["audit_history"]
@@ -200,10 +215,25 @@ def test_supplement_reaudit_replay_history_and_restart(tmp_path):
     restarted.state.ledger.close()
 
 
+def test_human_review_rejects_stale_material_version():
+    app = create_app(llm_client_factory=lambda: ResilientLLMClient(transport=no_findings))
+    client = TestClient(app)
+    assert client.post("/claims/audit", json=hotel_payload(), headers={"Idempotency-Key": "initial"}).status_code == 200
+    second = client.post("/claims/supplement-claim/supplement", json=supplement())
+    assert second.status_code == 200 and second.json()["verdict"]["material_version"] == 2
+    review = client.post("/claims/supplement-claim/human-review", json={
+        "reviewer": "finance", "decision": "APPROVED", "comment": "已核实材料", "material_version": 1,
+    })
+    assert review.status_code == 409
+    assert review.json()["detail"] == "仅允许对最新材料版本提交人工复核，请刷新页面"
+    assert client.get("/claims/supplement-claim").json()["human_reviews"] == []
+    app.state.ledger.close()
+
+
 def test_supplement_validation_and_missing_file(tmp_path):
     app = create_app(llm_client_factory=lambda: ResilientLLMClient(transport=no_findings))
     client = TestClient(app)
-    path = "/claims/supplement-demo/supplement"
+    path = "/claims/supplement-claim/supplement"
     assert client.post(path, json=supplement()).status_code == 404
     client.post("/claims/audit", json=hotel_payload(), headers={"Idempotency-Key": "initial"})
     assert client.post(path, json=supplement(4)).status_code == 409
@@ -219,7 +249,7 @@ def test_supplement_validation_and_missing_file(tmp_path):
     replay = client.post(path, json=missing).json()
     assert replay["idempotent_replay"] and replay["verdict"]["material_version"] == 2
     assert replay["verdict"]["workflow_status"] == "PENDING_SUPPLEMENT"
-    assert client.get("/claims/supplement-demo").json()["material_version"] == 3
+    assert client.get("/claims/supplement-claim").json()["material_version"] == 3
 
 
 def test_concurrent_supplement_calls_model_once():
@@ -237,7 +267,7 @@ def test_concurrent_supplement_calls_model_once():
     app = create_app(llm_client_factory=lambda: ResilientLLMClient(transport=transport))
     client = TestClient(app)
     client.post("/claims/audit", json=hotel_payload(), headers={"Idempotency-Key": "initial"})
-    path = "/claims/supplement-demo/supplement"
+    path = "/claims/supplement-claim/supplement"
     with ThreadPoolExecutor(max_workers=1) as pool:
         pending = pool.submit(client.post, path, json=supplement())
         try:

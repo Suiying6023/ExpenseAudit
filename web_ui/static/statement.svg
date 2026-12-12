@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 720 380">
+  <rect x="0.5" y="0.5" width="719" height="379" fill="#ffffff" stroke="#d9dfe6"/>
+  <g fill="#111827" font-family="Microsoft YaHei, sans-serif" font-variant-numeric="tabular-nums">
+    <text x="30" y="60" font-size="24">杭州西溪亚朵酒店管理有限公司</text>
+    <text x="30" y="94" font-size="16" fill="#5b6573">酒店结账水单</text>
+    <path d="M30 112H690" stroke="#d9dfe6"/>
+    <text x="30" y="150" font-size="17">公司抬头：杭州云栖智能科技有限公司</text>
+    <text x="30" y="184" font-size="17">入住人：沈知行　　住宿：2 晚</text>
+    <text x="30" y="218" font-size="17">结账日期：2026-11-10</text>
+    <text x="30" y="252" font-size="17">住宿明细：2 晚 × 400.00 元</text>
+    <path d="M30 275H690" stroke="#d9dfe6"/>
+    <text x="30" y="320" font-size="26">实付金额：¥800.00</text>
+    <text x="30" y="353" font-size="14" fill="#5b6573">金额大写：捌佰元整</text>
+  </g>
+</svg>

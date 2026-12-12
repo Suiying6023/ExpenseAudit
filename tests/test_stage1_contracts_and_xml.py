@@ -1,8 +1,11 @@
-"""L1 契约与数电票 XML 解析验收测试。
+"""Stage 1 验收测试（黑盒契约测试，不含实现）。
 
 覆盖两个核心模块：
 1. `src/expense_audit/schemas.py`
 2. `src/expense_audit/extractors/einvoice_xml.py`
+
+说明：
+- 对应模块缺失时跳过测试；模块存在时执行全部断言。
 """
 from __future__ import annotations
 
@@ -21,6 +24,8 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
 EINVOICE_DIR = ROOT / "data" / "synthetic" / "einvoice_xml"
+HELDOUT_CLAIMS_PATH = ROOT / "data" / "synthetic" / "claims_heldout_20.jsonl"
+MAIN_CLAIMS_PATH = ROOT / "data" / "synthetic" / "claims_eval_120.jsonl"
 
 
 def _sample_claim_dict() -> dict:
@@ -72,7 +77,7 @@ class TestStage1Schemas:
     def _load_schemas(self):
         self.schemas = pytest.importorskip(
             "expense_audit.schemas",
-            reason="缺少依赖模块 src/expense_audit/schemas.py",
+            reason="缺少 expense_audit.schemas",
         )
 
     def test_required_exports_exist(self):
@@ -134,6 +139,24 @@ class TestStage1Schemas:
         with pytest.raises(ValidationError):
             ExpenseClaim.model_validate(inverted)
 
+    def test_real_dataset_claims_validate_cleanly(self, pytestconfig):
+        """验证真实评测集输入（不读取 _claims_gold_*）可全部读入 ExpenseClaim。"""
+        ExpenseClaim = self.schemas.ExpenseClaim
+
+        paths = [MAIN_CLAIMS_PATH]
+        if pytestconfig.getoption("--run-heldout"):
+            paths.append(HELDOUT_CLAIMS_PATH)
+        checked = 0
+        for path in paths:
+            if not path.exists():
+                continue
+            for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+                if not line.strip():
+                    continue
+                claim = ExpenseClaim.model_validate(json.loads(line))
+                assert isinstance(claim.claimed_total, Decimal), f"{path.name}:{lineno} 金额未转 Decimal"
+                checked += 1
+        assert checked >= 20, "至少应校验 20 张真实评测报销单"
 
     def test_verdict_and_finding_contracts(self):
         AuditStatus = self.schemas.AuditStatus
@@ -163,11 +186,11 @@ class TestStage1EInvoiceXml:
     def _load_parser(self):
         self.schemas = pytest.importorskip(
             "expense_audit.schemas",
-            reason="缺少依赖模块 src/expense_audit/schemas.py",
+            reason="缺少 expense_audit.schemas",
         )
         self.xml_mod = pytest.importorskip(
             "expense_audit.extractors.einvoice_xml",
-            reason="缺少依赖模块 src/expense_audit/extractors/einvoice_xml.py",
+            reason="缺少 expense_audit.extractors.einvoice_xml",
         )
 
     def test_parse_normal_hotel_xml_exact_fields(self):

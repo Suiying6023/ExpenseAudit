@@ -1,8 +1,6 @@
-"""Keep tests independent of local model credentials."""
-import pytest
+"""默认测试禁止解封独立盲测金标。"""
 
-@pytest.fixture(autouse=True)
-def offline_environment(monkeypatch):
-    monkeypatch.setenv("EXPENSE_AUDIT_ALLOW_LIVE_LLM", "0")
-    for name in ("EXPENSE_AUDIT_API_KEY", "OPENAI_API_KEY", "EXPENSE_AUDIT_BASE_URL", "EXPENSE_AUDIT_MODEL"):
-        monkeypatch.delenv(name, raising=False)
+
+def pytest_addoption(parser):
+    parser.addoption("--run-heldout", action="store_true", default=False,
+                     help="仅在独立盲测验收获授权后启用")

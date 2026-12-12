@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EInvoice>
+  <Header>
+    <InvoiceNumber>26110000000000000119</InvoiceNumber>
+    <InvoiceType>电子发票（普通发票）</InvoiceType>
+    <IssueDate>2026-01-04</IssueDate>
+    <Issuer>孙洁</Issuer>
+  </Header>
+  <Buyer>
+    <Name>杭州云栖智能科技有限公司</Name>
+    <TaxID>91330106MA2H8XQK3T</TaxID>
+  </Buyer>
+  <Seller>
+    <Name>北京金融街丽思卡尔顿酒店有限公司</Name>
+    <TaxID>91110102MA001RITZ1</TaxID>
+  </Seller>
+  <Items>
+    <Item>
+      <Name>*住宿服务*客房房费</Name>
+      <Spec>行政客房</Spec>
+      <Unit>天</Unit>
+      <Quantity>5</Quantity>
+      <UnitPrice>584.91</UnitPrice>
+      <Amount>2924.53</Amount>
+      <TaxRate>0.06</TaxRate>
+      <TaxAmount>175.47</TaxAmount>
+    </Item>
+  </Items>
+  <Totals>
+    <AmountWithoutTax>2924.53</AmountWithoutTax>
+    <TaxAmount>175.47</TaxAmount>
+    <TotalAmountWithTax>3100.00</TotalAmountWithTax>
+    <TotalAmountWithTaxInWords>叁仟壹佰元整</TotalAmountWithTaxInWords>
+  </Totals>
+  <Remark></Remark>
+  <Signature>
+    <DigestMethod>SHA-256</DigestMethod>
+    <DigestValue>87f6da2a67388d64bbda8cd9947d43f0e4e364218a7d8a34826bd5873d5a4323</DigestValue>
+  </Signature>
+</EInvoice>

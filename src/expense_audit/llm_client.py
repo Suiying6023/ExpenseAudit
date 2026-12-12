@@ -1,6 +1,17 @@
-"""Offline-first model client with explicit environment configuration and bounded retries."""
+"""OpenAI 兼容 LLM 客户端（离线保护、本地回放缓存与故障分级熔断）。
+
+- 默认关闭真实网络请求：未设置 `EXPENSE_AUDIT_ALLOW_LIVE_LLM=1` 且未注入 `transport` 时抛
+  `LiveLLMDisabledError`，避免测试或离线脚本误耗额度。
+- 区分调用方错误与上游通道故障：
+  - `400 / 403 / 404 / 413 / 422` 抛 `LLMRequestError`，直接返回，不计入熔断计数；
+  - `401 / 402` 抛 `LLMChannelAuthError`，立即打开熔断器；
+  - `429 / 5xx / 超时` 抛 `LLMUpstreamError`，带抖动退避重试，连续失败达阈值后熔断降级。
+- 支持 JSONL 确定性回放缓存，以及从环境变量或 Windows 凭据管理器读取密钥。
+"""
 from __future__ import annotations
 
+import ctypes
+import ctypes.wintypes as wintypes
 import hashlib
 import json
 import os
@@ -12,8 +23,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
-DEFAULT_BASE_URL = ""
-DEFAULT_MODEL = "configured-model"
+DEFAULT_BASE_URL = "https://api.openai.com/v1"
+DEFAULT_MODEL = "muse"
+WINCRED_TARGET = os.environ.get("EXPENSE_AUDIT_WINCRED_TARGET", "")
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -52,6 +64,39 @@ class CircuitBreakerOpenError(LLMUpstreamError):
     """上游通道处于熔断开启状态，快速失败以便业务层降级转人工。"""
 
 
+def read_wincred_utf8(target: str | None = None) -> str | None:
+    """从 Windows 凭据管理器读取 UTF-8 编码密钥（仅在 Windows 且未传环境变量时兜底）。"""
+    target = WINCRED_TARGET if target is None else target
+    if not target or os.name != "nt":
+        return None
+
+    class _CREDENTIAL(ctypes.Structure):
+        _fields_ = [
+            ("Flags", wintypes.DWORD),
+            ("Type", wintypes.DWORD),
+            ("TargetName", wintypes.LPWSTR),
+            ("Comment", wintypes.LPWSTR),
+            ("LastWritten", wintypes.FILETIME),
+            ("CredentialBlobSize", wintypes.DWORD),
+            ("CredentialBlob", ctypes.POINTER(ctypes.c_char)),
+            ("Persist", wintypes.DWORD),
+            ("AttributeCount", wintypes.DWORD),
+            ("Attributes", ctypes.c_void_p),
+            ("TargetAlias", wintypes.LPWSTR),
+            ("UserName", wintypes.LPWSTR),
+        ]
+
+    advapi32 = ctypes.WinDLL("advapi32", use_last_error=True)
+    pcred = ctypes.POINTER(_CREDENTIAL)()
+    # CRED_TYPE_GENERIC = 1
+    if not advapi32.CredReadW(target, 1, 0, ctypes.byref(pcred)):
+        return None
+    try:
+        cred = pcred.contents
+        raw = ctypes.string_at(cred.CredentialBlob, cred.CredentialBlobSize)
+        return raw.decode("utf-8").strip()
+    finally:
+        advapi32.CredFree(pcred)
 
 
 def make_cache_key(payload: dict[str, Any]) -> str:
@@ -123,8 +168,6 @@ def create_optional_llm_client() -> ResilientLLMClient | None:
     """按现有环境配置创建客户端；离线或缺少凭据时返回 None。"""
     if os.environ.get("EXPENSE_AUDIT_ALLOW_LIVE_LLM", "0").strip() != "1":
         return None
-    if not os.environ.get("EXPENSE_AUDIT_BASE_URL") or not os.environ.get("EXPENSE_AUDIT_MODEL"):
-        return None
     client = ResilientLLMClient()
     try:
         client._resolve_api_key()
@@ -151,7 +194,12 @@ class ResilientLLMClient:
         circuit_breaker: CircuitBreaker | None = None,
         sleep_fn: Callable[[float], None] = time.sleep,
     ) -> None:
-        self.base_url = (base_url or os.environ.get("EXPENSE_AUDIT_BASE_URL") or DEFAULT_BASE_URL).rstrip("/")
+        self.base_url = (
+            base_url
+            or os.environ.get("EXPENSE_AUDIT_BASE_URL")
+            or os.environ.get("OPENAI_BASE_URL")
+            or DEFAULT_BASE_URL
+        ).rstrip("/")
         self.model = os.environ.get("EXPENSE_AUDIT_MODEL") or model
         self._explicit_api_key = api_key
         self.timeout_seconds = timeout_seconds
@@ -174,9 +222,10 @@ class ResilientLLMClient:
             self._explicit_api_key
             or os.environ.get("EXPENSE_AUDIT_API_KEY")
             or os.environ.get("OPENAI_API_KEY")
+            or read_wincred_utf8()
         )
         if not key:
-            raise LLMChannelAuthError(401, "未配置 API Key；请显式设置模型服务环境变量")
+            raise LLMChannelAuthError(401, "未找到 API Key（环境变量或 Windows 凭据管理器均为空）")
         return key
 
     def chat_completions(
@@ -247,8 +296,6 @@ class ResilientLLMClient:
         raise last_err
 
     def _http_post(self, payload: dict[str, Any]) -> dict[str, Any]:
-        if not self.base_url or self.model == DEFAULT_MODEL:
-            raise LLMRequestError(400, "显式配置服务地址与模型名称后才能联网")
         api_key = self._resolve_api_key()
         url = f"{self.base_url}/chat/completions"
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")

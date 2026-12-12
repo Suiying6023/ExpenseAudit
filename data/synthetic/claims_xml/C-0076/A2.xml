@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EInvoice>
+  <Header>
+    <InvoiceNumber>26430100000000000090</InvoiceNumber>
+    <InvoiceType>电子发票（普通发票）</InvoiceType>
+    <IssueDate>2026-10-15</IssueDate>
+    <Issuer>吴磊</Issuer>
+  </Header>
+  <Buyer>
+    <Name>杭州云栖智能科技有限公司</Name>
+    <TaxID>91330106MA2H8XQK3T</TaxID>
+  </Buyer>
+  <Seller>
+    <Name>长沙岳麓湘江餐饮有限公司</Name>
+    <TaxID>914301MA4140B8F2EE</TaxID>
+  </Seller>
+  <Items>
+    <Item>
+      <Name>*餐饮服务*餐费</Name>
+      <Spec></Spec>
+      <Unit>项</Unit>
+      <Quantity>1</Quantity>
+      <UnitPrice>1698.11</UnitPrice>
+      <Amount>1698.11</Amount>
+      <TaxRate>0.06</TaxRate>
+      <TaxAmount>101.89</TaxAmount>
+    </Item>
+  </Items>
+  <Totals>
+    <AmountWithoutTax>1698.11</AmountWithoutTax>
+    <TaxAmount>101.89</TaxAmount>
+    <TotalAmountWithTax>1800.00</TotalAmountWithTax>
+    <TotalAmountWithTaxInWords>壹仟捌佰元整</TotalAmountWithTaxInWords>
+  </Totals>
+  <Remark></Remark>
+  <Signature>
+    <DigestMethod>SHA-256</DigestMethod>
+    <DigestValue>623de2d70b783b7110b74023ecb1cf994950ef409dc36e9444c4f3c331938e6f</DigestValue>
+  </Signature>
+</EInvoice>

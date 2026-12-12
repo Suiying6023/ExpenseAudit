@@ -1,0 +1,20 @@
+{"file": "01_normal_hotel_hangzhou.xml", "invoice_number": "26330100000000000001", "issue_date": "2026-09-08", "defect": "NORMAL", "expected_rule": null, "note": ""}
+{"file": "02_normal_hotel_shanghai.xml", "invoice_number": "26310100000000000002", "issue_date": "2026-09-15", "defect": "NORMAL", "expected_rule": null, "note": ""}
+{"file": "03_normal_hotel_shenzhen.xml", "invoice_number": "26440300000000000003", "issue_date": "2026-09-22", "defect": "NORMAL", "expected_rule": null, "note": ""}
+{"file": "04_normal_hotel_beijing.xml", "invoice_number": "26110100000000000004", "issue_date": "2026-10-09", "defect": "NORMAL", "expected_rule": null, "note": ""}
+{"file": "05_normal_hotel_dalian_peak.xml", "invoice_number": "26210200000000000005", "issue_date": "2026-07-18", "defect": "NORMAL", "expected_rule": null, "note": ""}
+{"file": "06_normal_meal_hangzhou.xml", "invoice_number": "26330100000000000006", "issue_date": "2026-09-09", "defect": "NORMAL", "expected_rule": null, "note": ""}
+{"file": "07_normal_train_hangzhou_shanghai.xml", "invoice_number": "26330100000000000007", "issue_date": "2026-09-14", "defect": "NORMAL", "expected_rule": null, "note": ""}
+{"file": "08_normal_flight_hangzhou_beijing.xml", "invoice_number": "26330100000000000008", "issue_date": "2026-10-08", "defect": "NORMAL", "expected_rule": null, "note": ""}
+{"file": "09_normal_hotel_haikou_peak.xml", "invoice_number": "26460100000000000009", "issue_date": "2026-11-12", "defect": "NORMAL", "expected_rule": null, "note": ""}
+{"file": "10_normal_hotel_lhasa_peak.xml", "invoice_number": "26540100000000000010", "issue_date": "2026-08-05", "defect": "NORMAL", "expected_rule": null, "note": ""}
+{"file": "11_defect_tax_sum_mismatch.xml", "invoice_number": "26330100000000000011", "issue_date": "2026-09-11", "defect": "TAX_SUM_MISMATCH", "expected_rule": "R1", "note": "800 + 48 = 848，但价税合计写成 850，差 2 元"}
+{"file": "12_defect_items_sum_mismatch.xml", "invoice_number": "26330100000000000012", "issue_date": "2026-09-16", "defect": "ITEMS_SUM_MISMATCH", "expected_rule": "R1", "note": "明细 400+450=850，但不含税金额写 800"}
+{"file": "13_defect_duplicate_number.xml", "invoice_number": "26330100000000000001", "issue_date": "2026-09-08", "defect": "DUPLICATE_NUMBER", "expected_rule": "R3", "note": "与 01 同号，用于验证查重"}
+{"file": "14_defect_cross_year.xml", "invoice_number": "25330100000000000014", "issue_date": "2025-12-28", "defect": "CROSS_YEAR", "expected_rule": "S4", "note": "开票日期在 2025 年，跨自然年"}
+{"file": "15_defect_buyer_taxid_wrong.xml", "invoice_number": "26330100000000000015", "issue_date": "2026-09-19", "defect": "BUYER_TAXID_WRONG", "expected_rule": "R7", "note": "抬头名称对，税号是别家的"}
+{"file": "16_defect_buyer_name_wrong.xml", "invoice_number": "26330100000000000016", "issue_date": "2026-09-20", "defect": "BUYER_NAME_WRONG", "expected_rule": "R7", "note": "抬头写成个人名，税号是对的"}
+{"file": "17_defect_forbidden_item.xml", "invoice_number": "26330100000000000017", "issue_date": "2026-09-09", "defect": "FORBIDDEN_ITEM", "expected_rule": "R8", "note": "项目名称含「白酒」，命中 ENT-03 禁报词"}
+{"file": "18_defect_number_year_mismatch.xml", "invoice_number": "25330100000000000018", "issue_date": "2026-09-25", "defect": "NUMBER_YEAR_MISMATCH", "expected_rule": "R1", "note": "票号前两位 25（2025 年），开票日期却是 2026 年"}
+{"file": "19_defect_red_invoice.xml", "invoice_number": "26330100000000000019", "issue_date": "2026-09-28", "defect": "RED_INVOICE", "expected_rule": "R1", "note": "负数金额，需单独处理而不是当成算术错误"}
+{"file": "20_defect_amount_in_words_mismatch.xml", "invoice_number": "26330100000000000020", "issue_date": "2026-09-30", "defect": "AMOUNT_IN_WORDS_MISMATCH", "expected_rule": "R1", "note": "小写 848，大写写「捌佰肆拾元整」（840）"}

@@ -115,8 +115,5 @@
   ],
   "fake_quote_rejected": true,
   "irrelevant_real_quote_passes": true,
-  "idempotent_replay": true,
-  "date": "2026-11-17",
-  "date_basis": "与六例实验一起归档；原离线检查 JSON 无独立时间戳。",
-  "scope": "三项布尔记录各对应一个历史构造检查；本文件不表示当前代码重新执行过这些检查。"
+  "idempotent_replay": true
 }

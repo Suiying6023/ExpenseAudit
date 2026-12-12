@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "expense-audit"
+version = "0.9.0"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.9,<3",
+    "defusedxml>=0.7,<1",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.30,<1",
+    "httpx>=0.28,<1",
+]
+
+[project.optional-dependencies]
+ocr = ["rapidocr-onnxruntime", "pdfplumber"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
