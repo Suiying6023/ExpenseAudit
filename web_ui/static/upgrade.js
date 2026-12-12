@@ -1,6 +1,7 @@
 'use strict';
 
 const $ = id => document.getElementById(id);
+if (window.location.port === '8790' && $('portal-link')) $('portal-link').href = 'http://127.0.0.1:8782/#/portal';
 const basePrefix = window.location.pathname.startsWith('/audit') ? '/audit' : '';
 const apiUrl = path => basePrefix + (path.startsWith('/') ? path : '/' + path);
 const wsUrl = path => (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + apiUrl(path);
